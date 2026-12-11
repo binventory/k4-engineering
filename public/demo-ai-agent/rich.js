@@ -1,9 +1,12 @@
-/* Fair-Agent v5 – rich answers: safe Markdown -> HTML, exhibitor cards, welcome hero.
+/* Fair-Agent – rich answers: safe Markdown -> HTML, exhibitor cards, welcome hero (Fairway design).
    The model never sends HTML: every text is escaped first, then a small fixed set of tags is added. */
 (function () {
   'use strict';
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const STAND = /(^|[^0-9A-Za-z])([0-9]\s?[-‐‑–]\s?[A-Z]\d{1,3})\b/g;
+  const FW = () => window.FW;
+  const I = (n) => (FW() ? FW().I(n) : '');
+  const tt = (k, fb) => (FW() && FW().t(k)) || fb || '';
 
   function inline(s) {
     let h = esc(s);
@@ -28,7 +31,7 @@
       if ((m = l.match(/^#{1,4}\s+(.*)$/))) { flushP(); flushL(); out += '<h3>' + inline(m[1].replace(/[*_]{2}/g, '')) + '</h3>'; continue; }
       if ((m = l.match(/^[-*•–]\s+(.*)$/))) { flushP(); if (list !== 'ul') { flushL(); out += '<ul>'; list = 'ul'; } out += '<li>' + inline(m[1]) + '</li>'; continue; }
       if ((m = l.match(/^\d{1,2}[.)]\s+(.*)$/))) { flushP(); if (list !== 'ol') { flushL(); out += '<ol>'; list = 'ol'; } out += '<li>' + inline(m[1]) + '</li>'; continue; }
-      if (/^(💡|ℹ️|👉)/.test(l)) { flushP(); flushL(); out += '<div class="tip">' + inline(l) + '</div>'; continue; }
+      if (/^(💡|ℹ️|👉)/.test(l)) { flushP(); flushL(); out += '<div class="tip">' + inline(l.replace(/^(💡|ℹ️|👉)\s*/, '')) + '</div>'; continue; }
       if (/^-{3,}$/.test(l)) { flushP(); flushL(); continue; }
       flushL(); para.push(l);
     }
@@ -38,51 +41,54 @@
 
   const initials = (n) => (String(n || '?').replace(/\b(GmbH|AG|KG|Co\.?|SE|Ltd|Inc|S\.?A\.?|S\.?r\.?l\.?|& )\b/gi, ' ').trim().split(/[\s\-–&]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('') || '?').toUpperCase();
 
-  // cards: [{name, stand, sector, country, website, desc, sponsored}]
+  // cards: [{name, stand, sector, country, website, desc, sponsored}] – one full-width card per exhibitor, first 3 open
   function cards(d, list, C) {
     if (!Array.isArray(list) || !list.length) return;
     const meta = C.meta() || {}, halls = (meta.layout && meta.layout.halls) || [];
     const L = C.L, T = C.T;
     const sec = (s) => { const p = String(s || '').split('/').map((x) => x.trim()); return L === 'de' ? p[0] : (p[1] || p[0]); };
+    const have = new Set(((window.NB && NB.saved) ? NB.saved() : []).map((c) => String(c.name || '').toLowerCase()));
     const box = document.createElement('div'); box.className = 'cards';
     list.forEach((e, i) => {
       const hid = C.hallsIn(e.stand)[0], hall = halls.find((h) => h.id === hid), u = C.safeUrl(e.website);
-      const c = document.createElement('div'); c.className = 'xc'; c.style.animationDelay = (i * 60) + 'ms';
+      const st = String(e.stand || '').replace(/\s/g, ''), short = hid ? st.replace(new RegExp('^' + hid + '[-‐‑–]'), '') : st;
+      const on = have.has(String(e.name || '').toLowerCase());
+      const c = document.createElement('article'); c.className = 'xc' + (i >= 3 ? ' xmore' : ''); c.style.animationDelay = (Math.min(i, 3) * 70) + 'ms';
       if (hall && /^#[0-9a-f]{3,8}$/i.test(hall.color || '')) c.style.setProperty('--hc', hall.color);
-      c.innerHTML = '<div class="top"></div><div class="in"><div class="hd"><span class="mono">' + esc(initials(e.name)) + '</span><b>' + esc(e.name) + '</b></div>' +
-        '<div class="meta">' + (e.stand ? '<span class="bd st">' + esc(T.stand + ' ' + e.stand) + '</span>' : '') + (e.sector ? '<span class="bd">' + esc(sec(e.sector)) + '</span>' : '') +
-        (e.country ? '<span class="bd">' + esc(e.country) + '</span>' : '') + (e.sponsored ? '<span class="bd adv">' + esc(T.ad) + '</span>' : '') + '</div>' +
-        (e.desc ? '<small>' + esc(e.desc) + '</small>' : '') +
-        '<div class="ft">' + (hid ? '<button type="button" data-a="map">📍 ' + esc(hall && hall.name ? hall.name : T.map) + '</button>' : '') +
-        (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">🌐 ' + esc(T.more) + '</a>' : '') +
-        (window.NB ? '<button type="button" data-a="save" aria-label="☆">☆</button>' : '') + '</div></div>';
+      const sub = [sec(e.sector), e.country].filter(Boolean).map(esc).join(' · ');
+      c.innerHTML = '<div class="xh"><span class="mono" aria-hidden="true">' + esc(initials(e.name)) + '</span><div class="xt"><h3>' + esc(e.name) + '</h3>' +
+        (sub || e.sponsored ? '<p>' + (e.sponsored ? '<span class="adv">' + esc(T.ad) + '</span>' : '') + sub + '</p>' : '') + '</div>' +
+        '<span class="xhb">' + (u ? '<a class="ib xw" href="' + esc(u) + '" target="_blank" rel="noopener" aria-label="' + esc(T.more) + '" title="' + esc(T.more) + '">' + I('ext') + '</a>' : '') +
+        (window.NB ? '<button type="button" class="ib sv' + (on ? ' on' : '') + '" data-a="save" aria-pressed="' + on + '" aria-label="' + esc(on ? tt('saved', '✓') : tt('save', '☆')) + '"' + (on ? ' disabled' : '') + '>' + I(on ? 'bookmarked' : 'bookmark') + '</button>' : '') + '</span></div>' +
+        (e.desc ? '<p class="xd">' + esc(e.desc) + '</p>' : '') +
+        '<div class="xf">' + (st ? '<span class="hb">' + (hall ? '<b>' + esc(hall.name || hid) + '</b>' : '') + '<span>' + esc(T.stand + ' ' + (hall ? short : st)) + '</span></span>' : '<span></span>') +
+        '<span class="xbtns">' + (hid ? '<button type="button" class="soft" data-a="map">' + I('pin') + '<span>' + esc(tt('showMap', T.map)) + '</span></button>' : '') + '</span></div>';
       const mb = c.querySelector('[data-a=map]'); if (mb) mb.onclick = () => C.showMap([hid]);
-      const sb = c.querySelector('[data-a=save]'); if (sb) sb.onclick = () => { NB.addCompany({ name: e.name, stand: e.stand, website: e.website, sector: e.sector, country: e.country }); sb.textContent = '✓'; sb.disabled = true; };
+      const sb = c.querySelector('[data-a=save]');
+      if (sb) sb.onclick = () => { NB.addCompany({ name: e.name, stand: e.stand, website: e.website, sector: e.sector, country: e.country }); sb.innerHTML = I('bookmarked'); sb.classList.add('on'); sb.disabled = true; sb.setAttribute('aria-pressed', 'true'); sb.setAttribute('aria-label', tt('saved', '✓')); };
       box.appendChild(c);
     });
+    if (list.length > 3) {
+      const more = document.createElement('button'); more.type = 'button'; more.className = 'xall';
+      more.innerHTML = '<span>' + esc(tt('more', '+{n}').replace('{n}', list.length - 3)) + '</span>' + I('chev');
+      more.onclick = () => { box.classList.add('open'); more.remove(); };
+      box.appendChild(more);
+    }
     d.appendChild(box);
-    // the cards already offer ☆ per company: keep only "save answer" in the notebook row
-    const acts = d.querySelector('.acts'); if (acts) [...acts.querySelectorAll('.act')].slice(1).forEach((b) => { if (!/📅/.test(b.textContent)) b.remove(); });
+    // the cards already offer "save" per company: keep only "save answer" and the programme buttons in the action row, below the cards
+    const acts = d.querySelector('.acts');
+    if (acts) { acts.querySelectorAll('.act.co').forEach((b) => b.remove()); d.appendChild(acts); }
   }
 
-  const HERO = {
-    de: ['Ihr KI-Messe-Assistent', 'Fragen Sie nach Ausstellern, Produkten, Ständen und Vorträgen – in Ihrer Sprache.', 'Aussteller', 'Bereiche', 'Vorträge', 'Sprachen'],
-    en: ['Your AI fair assistant', 'Ask about exhibitors, products, stands and talks – in your own language.', 'Exhibitors', 'Sectors', 'Sessions', 'Languages'],
-    ar: ['مساعدك الذكي في المعرض', 'اسأل عن العارضين والمنتجات والأجنحة والمحاضرات – بلغتك.', 'عارض', 'قطاع', 'محاضرة', 'لغة'],
-    tr: ['Yapay zekâ fuar asistanınız', 'Katılımcılar, ürünler, standlar ve konuşmalar hakkında kendi dilinizde sorun.', 'Katılımcı', 'Sektör', 'Oturum', 'Dil'],
-    fr: ['Votre assistant IA du salon', 'Exposants, produits, stands et conférences – dans votre langue.', 'Exposants', 'Secteurs', 'Sessions', 'Langues'],
-    it: ['Il tuo assistente IA in fiera', 'Espositori, prodotti, stand e conferenze – nella tua lingua.', 'Espositori', 'Settori', 'Sessioni', 'Lingue'],
-    es: ['Tu asistente IA de la feria', 'Expositores, productos, stands y charlas – en tu idioma.', 'Expositores', 'Sectores', 'Sesiones', 'Idiomas'],
-    pl: ['Twój asystent AI na targach', 'Wystawcy, produkty, stoiska i wykłady – w Twoim języku.', 'Wystawców', 'Branż', 'Sesji', 'Języków'],
-    ru: ['Ваш ИИ-ассистент выставки', 'Экспоненты, продукты, стенды и доклады – на вашем языке.', 'Экспонентов', 'Секторов', 'Докладов', 'Языков'],
-    zh: ['您的AI展会助手', '用您的语言询问参展商、产品、展位和演讲。', '参展商', '行业', '活动', '语言'],
-  };
+  // welcome block: fair, dates, venue, then the assistant's promise
   function hero(box, m, L, welcome) {
-    const h = HERO[L] || HERO.en, n = (m.program && m.program.events || []).length, s = (m.sectors || []).length;
-    const stat = (v, l) => '<div class="stat"><b>' + v + '</b><span>' + esc(l) + '</span></div>';
+    const halls = ((m.layout && m.layout.halls) || []).length, n = (m.program && m.program.events || []).length;
+    const facts = [m.venue, m.count ? m.count + '\u00a0' + tt('ex', 'exhibitors') : '', halls ? halls + '\u00a0' + tt('halls', 'halls') : '', n ? n + '\u00a0' + tt('sessions', 'talks') : ''].filter(Boolean);
     box.className = 'hero';
-    box.innerHTML = '<div class="hl"><img src="/demo-ai-agent/logo.png" alt=""><div><h2>' + esc(h[0]) + '</h2><p>' + esc(welcome || h[1]) + '</p></div></div>' +
-      '<div class="stats">' + (m.count ? stat(m.count, h[2]) : '') + (s ? stat(s, h[3]) : '') + (n ? stat(n, h[4]) : '') + stat('20+', h[5]) + '</div>';
+    box.innerHTML = '<p class="eyebrow"><span class="demo">' + esc(tt('demo', 'Demo')) + '</span>' + (m.dates ? '<bdi>' + esc(m.dates) + '</bdi>' : '') + '</p>' +
+      '<h1 class="fair">' + esc(m.name || '') + '</h1>' + (facts.length ? '<p class="meta">' + facts.map((x) => '<bdi>' + esc(x) + '</bdi>').join(' · ') + '</p>' : '') +
+      '<div class="hp"><hr><p class="kick">' + esc(tt('kick', 'Your fair assistant')) + '</p><h2 class="promise">' + esc(tt('promise', 'What are you looking for today?')) + '</h2>' +
+      (welcome ? '<p class="wel">' + esc(welcome) + '</p>' : '') + '</div>';
     box.hidden = false;
   }
 
