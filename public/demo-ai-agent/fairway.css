@@ -85,8 +85,19 @@ a{color:var(--primary)}
 
 /* full screen (button only where the browser supports it, desktop / tablet): no phone frame, app column fills the screen height */
 html .fsbtn{display:none}
+html.can-fs .fsbtn{display:inline-flex}
+/* installed app (home screen) has no browser bars, so no button there */
+@media (display-mode:standalone),(display-mode:fullscreen){html.can-fs:not(.is-fs) .fsbtn{display:none}}
+/* phones: five header buttons must fit next to the logo */
+@media (max-width:639px){
+  .top .ib{width:40px}
+  .top .lang{gap:4px;padding:0 8px}
+}
+@media (max-width:379px){
+  html.can-fs .top:has(#instbtn:not([hidden])) .wm{display:none}
+}
+@media (max-width:359px){html.can-fs .top .wm{display:none}}
 @media (min-width:640px){
-  html.can-fs .fsbtn{display:inline-flex}
   html.is-fs{--aw:min(520px,100vw);--ph:100vh;--ph:100dvh;--dr:24px 24px 0 0}
   html.is-fs .stage{padding:0;min-height:0}
   html.is-fs .phone{padding:0;border-radius:0;background:none;box-shadow:none}
