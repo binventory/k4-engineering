@@ -1,7 +1,7 @@
 // Service worker of the visitor assistant demo (scope: /demo-ai-agent/).
 // Caches the app shell and the public fair data so the hall plan and the notebook work offline.
 // Never touches the admin area, the chat API or any non-GET request.
-const V = "da-v11";
+const V = "da-v12";
 const SCOPE = "/demo-ai-agent/";
 const SHELL = [SCOPE, SCOPE + "nb.js", SCOPE + "cal.js", SCOPE + "ux.js", SCOPE + "card.js", SCOPE + "rich.js", SCOPE + "fw.js", SCOPE + "fairway.css", SCOPE + "fairway-mark.svg", SCOPE + "logo.png", SCOPE + "icons/icon-192.png", SCOPE + "icons/icon-512.png"];
 const DATA = ["da-meta", "da-list", "da-plan", "da-manifest"];
