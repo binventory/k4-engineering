@@ -7,7 +7,7 @@
       secq: 'Which exhibitors are in the sector “{s}”? Show the most interesting ones with hall and stand.',
       slides: [['👋', 'Your fair assistant', '{n}: exhibitors, halls, programme and your own notes – in one app.'],
         ['💬', 'Ask in your language', 'Type or speak 🎤. The assistant finds exhibitors, products and stands and answers in your language.'],
-        ['🗺', 'Find your way', 'Tap 📍 in an answer or 🗺 at the top – the hall plan shows where to go.'],
+        ['🗺', 'Find your way', 'Tap 📍 in an answer or open “Map” at the bottom – the hall plan shows where to go.'],
         ['📅', 'Programme & reminders', 'All talks by day. Add a session to your calendar and get a reminder 15 minutes before.'],
         ['☆', 'Your notebook', 'Scan business cards 📷 – contact and exhibitor are recognised. Save companies, answers, notes and photos. Everything stays on your phone.'],
         ['⬇', 'Take it home', 'At the end of the fair, download your notebook as PDF, HTML or CSV. Tip: add the app to your home screen – plan and notebook work offline.']] },
@@ -15,7 +15,7 @@
       secq: 'Welche Aussteller gehören zum Bereich „{s}“? Zeige die interessantesten mit Halle und Stand.',
       slides: [['👋', 'Ihr Messe-Assistent', '{n}: Aussteller, Hallen, Programm und Ihre eigenen Notizen – in einer App.'],
         ['💬', 'Fragen Sie in Ihrer Sprache', 'Tippen oder sprechen 🎤. Der Assistent findet Aussteller, Produkte und Stände und antwortet in Ihrer Sprache.'],
-        ['🗺', 'Den Weg finden', 'Tippen Sie auf 📍 in einer Antwort oder oben auf 🗺 – der Hallenplan zeigt den Weg.'],
+        ['🗺', 'Den Weg finden', 'Tippen Sie auf 📍 in einer Antwort oder unten auf „Plan“ – der Hallenplan zeigt den Weg.'],
         ['📅', 'Programm & Erinnerung', 'Alle Vorträge nach Tagen. Programmpunkt in den Kalender übernehmen – mit Erinnerung 15 Minuten vorher.'],
         ['☆', 'Ihr Notizbuch', 'Visitenkarten scannen 📷 – Kontakt und Aussteller werden erkannt. Firmen, Antworten, Notizen und Fotos merken. Alles bleibt auf Ihrem Handy.'],
         ['⬇', 'Mit nach Hause nehmen', 'Am Messeende das Notizbuch als PDF, HTML oder CSV herunterladen. Tipp: App zum Startbildschirm hinzufügen – Plan und Notizbuch gehen auch offline.']] },
@@ -23,7 +23,7 @@
       secq: 'ما العارضون في قطاع «{s}»؟ اعرض أهمهم مع القاعة والجناح.',
       slides: [['👋', 'مساعدك في المعرض', '{n}: العارضون والقاعات والبرنامج وملاحظاتك – في تطبيق واحد.'],
         ['💬', 'اسأل بلغتك', 'اكتب أو تحدّث 🎤. يجد المساعد العارضين والمنتجات والأجنحة ويجيب بلغتك.'],
-        ['🗺', 'اعرف طريقك', 'اضغط 📍 في الإجابة أو 🗺 في الأعلى – خريطة القاعات تدلّك على المكان.'],
+        ['🗺', 'اعرف طريقك', 'اضغط 📍 في الإجابة أو «الخريطة» في الأسفل – خريطة القاعات تدلّك على المكان.'],
         ['📅', 'البرنامج والتذكير', 'كل المحاضرات حسب اليوم. أضف الفقرة إلى تقويمك واحصل على تذكير قبلها بـ 15 دقيقة.'],
         ['☆', 'دفتر ملاحظاتك', 'امسح بطاقات العمل 📷 – يتم التعرّف على جهة الاتصال والعارض. احفظ الشركات والإجابات والملاحظات والصور. كل شيء يبقى على هاتفك.'],
         ['⬇', 'خذها معك', 'في نهاية المعرض نزّل دفترك بصيغة PDF أو HTML أو CSV. نصيحة: أضف التطبيق إلى الشاشة الرئيسية – الخريطة والدفتر يعملان دون إنترنت.']] },
@@ -31,7 +31,7 @@
       secq: '“{s}” sektöründe hangi katılımcılar var? En ilginçlerini salon ve standıyla göster.',
       slides: [['👋', 'Fuar asistanınız', '{n}: katılımcılar, salonlar, program ve kendi notlarınız – tek uygulamada.'],
         ['💬', 'Kendi dilinizde sorun', 'Yazın ya da konuşun 🎤. Asistan katılımcıları, ürünleri ve standları bulur, sizin dilinizde yanıt verir.'],
-        ['🗺', 'Yolunuzu bulun', 'Yanıttaki 📍 veya üstteki 🗺 düğmesine dokunun – salon planı yolu gösterir.'],
+        ['🗺', 'Yolunuzu bulun', 'Yanıttaki 📍 veya alttaki “Harita” düğmesine dokunun – salon planı yolu gösterir.'],
         ['📅', 'Program ve hatırlatma', 'Tüm konuşmalar günlere göre. Oturumu takviminize ekleyin, 15 dakika önce hatırlatma alın.'],
         ['☆', 'Not defteriniz', 'Kartvizit tarayın 📷 – kişi ve katılımcı tanınır. Firmaları, yanıtları, notları ve fotoğrafları kaydedin. Her şey telefonunuzda kalır.'],
         ['⬇', 'Yanınızda götürün', 'Fuar sonunda not defterinizi PDF, HTML veya CSV olarak indirin. İpucu: uygulamayı ana ekrana ekleyin – plan ve not defteri çevrimdışı da çalışır.']] },
@@ -39,7 +39,7 @@
       secq: 'Quels exposants font partie du secteur « {s} » ? Montre les plus intéressants avec hall et stand.',
       slides: [['👋', 'Votre assistant salon', '{n} : exposants, halls, programme et vos notes – dans une seule appli.'],
         ['💬', 'Demandez dans votre langue', 'Écrivez ou parlez 🎤. L’assistant trouve exposants, produits et stands et répond dans votre langue.'],
-        ['🗺', 'Trouvez votre chemin', 'Touchez 📍 dans une réponse ou 🗺 en haut – le plan des halls vous guide.'],
+        ['🗺', 'Trouvez votre chemin', 'Touchez 📍 dans une réponse ou « Plan » en bas – le plan des halls vous guide.'],
         ['📅', 'Programme & rappels', 'Toutes les conférences par jour. Ajoutez une session à votre agenda avec un rappel 15 minutes avant.'],
         ['☆', 'Votre carnet', 'Scannez les cartes de visite 📷 – contact et exposant sont reconnus. Gardez entreprises, réponses, notes et photos. Tout reste sur votre téléphone.'],
         ['⬇', 'À emporter', 'À la fin du salon, téléchargez votre carnet en PDF, HTML ou CSV. Astuce : ajoutez l’appli à l’écran d’accueil – plan et carnet marchent hors ligne.']] },
@@ -47,7 +47,7 @@
       secq: 'Quali espositori fanno parte del settore «{s}»? Mostra i più interessanti con padiglione e stand.',
       slides: [['👋', 'Il tuo assistente in fiera', '{n}: espositori, padiglioni, programma e le tue note – in un’unica app.'],
         ['💬', 'Chiedi nella tua lingua', 'Scrivi o parla 🎤. L’assistente trova espositori, prodotti e stand e risponde nella tua lingua.'],
-        ['🗺', 'Trova la strada', 'Tocca 📍 in una risposta o 🗺 in alto – la mappa ti mostra dove andare.'],
+        ['🗺', 'Trova la strada', 'Tocca 📍 in una risposta o «Mappa» in basso – la mappa ti mostra dove andare.'],
         ['📅', 'Programma e promemoria', 'Tutti gli interventi per giorno. Aggiungi una sessione al calendario con promemoria 15 minuti prima.'],
         ['☆', 'Il tuo taccuino', 'Scansiona i biglietti da visita 📷 – contatto ed espositore vengono riconosciuti. Salva aziende, risposte, note e foto. Tutto resta sul tuo telefono.'],
         ['⬇', 'Portalo a casa', 'A fine fiera scarica il taccuino in PDF, HTML o CSV. Consiglio: aggiungi l’app alla schermata Home – mappa e taccuino funzionano offline.']] },
@@ -55,7 +55,7 @@
       secq: '¿Qué expositores hay en el sector «{s}»? Muestra los más interesantes con pabellón y stand.',
       slides: [['👋', 'Tu asistente de feria', '{n}: expositores, pabellones, programa y tus notas – en una sola app.'],
         ['💬', 'Pregunta en tu idioma', 'Escribe o habla 🎤. El asistente encuentra expositores, productos y stands y responde en tu idioma.'],
-        ['🗺', 'Encuentra el camino', 'Toca 📍 en una respuesta o 🗺 arriba – el plano te muestra a dónde ir.'],
+        ['🗺', 'Encuentra el camino', 'Toca 📍 en una respuesta o «Mapa» abajo – el plano te muestra a dónde ir.'],
         ['📅', 'Programa y avisos', 'Todas las charlas por día. Añade una sesión a tu calendario con aviso 15 minutos antes.'],
         ['☆', 'Tu cuaderno', 'Escanea tarjetas de visita 📷 – se reconocen el contacto y el expositor. Guarda empresas, respuestas, notas y fotos. Todo se queda en tu móvil.'],
         ['⬇', 'Llévatelo', 'Al final de la feria descarga tu cuaderno en PDF, HTML o CSV. Consejo: añade la app a la pantalla de inicio – plano y cuaderno funcionan sin conexión.']] },
@@ -63,7 +63,7 @@
       secq: 'Którzy wystawcy należą do branży „{s}”? Pokaż najciekawszych z halą i stoiskiem.',
       slides: [['👋', 'Twój asystent targowy', '{n}: wystawcy, hale, program i Twoje notatki – w jednej aplikacji.'],
         ['💬', 'Pytaj w swoim języku', 'Pisz lub mów 🎤. Asystent znajdzie wystawców, produkty i stoiska i odpowie w Twoim języku.'],
-        ['🗺', 'Znajdź drogę', 'Dotknij 📍 w odpowiedzi lub 🗺 u góry – plan hal pokaże drogę.'],
+        ['🗺', 'Znajdź drogę', 'Dotknij 📍 w odpowiedzi lub „Mapa” na dole – plan hal pokaże drogę.'],
         ['📅', 'Program i przypomnienia', 'Wszystkie prelekcje według dni. Dodaj punkt do kalendarza z przypomnieniem 15 minut wcześniej.'],
         ['☆', 'Twój notatnik', 'Skanuj wizytówki 📷 – kontakt i wystawca zostaną rozpoznani. Zapisuj firmy, odpowiedzi, notatki i zdjęcia. Wszystko zostaje w telefonie.'],
         ['⬇', 'Zabierz ze sobą', 'Na koniec targów pobierz notatnik jako PDF, HTML lub CSV. Wskazówka: dodaj aplikację do ekranu głównego – plan i notatnik działają offline.']] },
@@ -71,7 +71,7 @@
       secq: 'Какие экспоненты относятся к разделу «{s}»? Покажи самых интересных с павильоном и стендом.',
       slides: [['👋', 'Ваш помощник на выставке', '{n}: экспоненты, павильоны, программа и ваши заметки – в одном приложении.'],
         ['💬', 'Спрашивайте на своём языке', 'Пишите или говорите 🎤. Ассистент найдёт экспонентов, продукты и стенды и ответит на вашем языке.'],
-        ['🗺', 'Найдите дорогу', 'Нажмите 📍 в ответе или 🗺 вверху – план павильонов покажет путь.'],
+        ['🗺', 'Найдите дорогу', 'Нажмите 📍 в ответе или «Карта» внизу – план павильонов покажет путь.'],
         ['📅', 'Программа и напоминания', 'Все доклады по дням. Добавьте пункт в календарь – с напоминанием за 15 минут.'],
         ['☆', 'Ваш блокнот', 'Сканируйте визитки 📷 – контакт и экспонент распознаются. Сохраняйте компании, ответы, заметки и фото. Всё остаётся в телефоне.'],
         ['⬇', 'Заберите с собой', 'В конце выставки скачайте блокнот как PDF, HTML или CSV. Совет: добавьте приложение на главный экран – план и блокнот работают офлайн.']] },
@@ -79,7 +79,7 @@
       secq: '“{s}”领域有哪些参展商？请列出最值得关注的，并注明展厅和展位。',
       slides: [['👋', '您的展会助手', '{n}：参展商、展厅、日程和您的笔记——尽在一个应用。'],
         ['💬', '用您的语言提问', '输入或说话 🎤。助手为您查找参展商、产品和展位，并用您的语言回答。'],
-        ['🗺', '找到路线', '点击回答中的 📍 或顶部的 🗺，展厅平面图为您指路。'],
+        ['🗺', '找到路线', '点击回答中的 📍 或底部的“地图”，展厅平面图为您指路。'],
         ['📅', '日程与提醒', '按天查看所有演讲。将日程加入日历，提前 15 分钟提醒。'],
         ['☆', '您的笔记本', '扫描名片 📷——自动识别联系人和参展商。收藏公司、回答、笔记和照片。所有内容只保存在您的手机上。'],
         ['⬇', '带回家', '展会结束时将笔记本下载为 PDF、HTML 或 CSV。提示：将应用添加到主屏幕——平面图和笔记本可离线使用。']] },
@@ -88,6 +88,8 @@
   const t = (k) => ((S[L] && S[L][k]) || S.en[k]);
   const $ = (id) => document.getElementById(id);
   const esc = (s) => C.esc(s);
+  const I = (n, fb) => (window.FW ? FW.I(n) : (fb || ''));
+  const SLIDE_IC = ['spark', 'chat', 'map', 'cal', 'bookmark', 'download'];
 
   // ---------- intro slides ----------
   const IKEY = 'da_intro_v1';
@@ -98,7 +100,7 @@
     if (!d) {
       d = document.createElement('dialog'); d.id = 'intro';
       const n = (C.meta() && C.meta().name) || '';
-      d.innerHTML = '<div class="ixs">' + t('slides').map((s, i) => '<section class="ix" aria-label="' + (i + 1) + '"><div class="ixi">' + s[0] + '</div><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2].replace('{n}', n)) + '</p></section>').join('') + '</div>' +
+      d.innerHTML = '<div class="ixs">' + t('slides').map((s, i) => '<section class="ix" aria-label="' + (i + 1) + '"><div class="ixi">' + I(SLIDE_IC[i] || 'spark', s[0]) + '</div><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2].replace('{n}', n)) + '</p></section>').join('') + '</div>' +
         '<div class="ixf"><button type="button" class="ixskip">' + esc(t('skip')) + '</button><span class="ixd">' + t('slides').map(() => '<i></i>').join('') + '</span><button type="button" class="ixnext">' + esc(t('next')) + '</button></div>';
       document.body.appendChild(d);
       const box = d.querySelector('.ixs'), dots = [...d.querySelectorAll('.ixd i')], nx = d.querySelector('.ixnext'), last = dots.length - 1;
@@ -127,25 +129,27 @@
     // spread paid exhibitors and banners: interleave both lists
     const ads = items.filter((x) => x.k === 'ad'), ex = items.filter((x) => x.k === 'ex'), list = [];
     for (let i = 0; i < Math.max(ads.length, ex.length); i++) { if (ads[i]) list.push(ads[i]); if (ex[i]) list.push(ex[i]); }
+    const head = '<div class="sph"><span>' + esc((window.FW && FW.t('featured')) || t('ad')) + '</span><span class="sptag">' + esc(t('ad')) + '</span></div>';
+    const ext = (u, rel) => (u ? '<a class="spa" href="' + esc(u) + '" target="_blank" rel="' + rel + '" aria-label="' + esc(C.T.more) + '" title="' + esc(C.T.more) + '">' + I('ext', '↗') + '</a>' : '');
     const card = (it) => {
       if (it.k === 'ad') {
         const a = it.a, u = C.safeUrl(a.url), img = logoUrl(a.logo || a.image);
-        return '<div class="sp"><span class="sptag">' + esc(t('ad')) + '</span>' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=spic>📣</span>\'">' : '<span class="spic">📣</span>') +
-          '<div class="spb"><b>' + esc(a.text || '') + '</b>' + (u ? '<a class="spa" href="' + esc(u) + '" target="_blank" rel="noopener sponsored">' + esc(a.cta || '→') + ' →</a>' : '') + '</div></div>';
+        return '<div class="sp">' + head + '<div class="spr">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=\'<span class=spic>' + I('mega', '📣').replace(/"/g, '&quot;') + '</span>\'">' : '<span class="spic">' + I('mega', '📣') + '</span>') +
+          '<div class="spb"><b class="spd">' + esc(a.text || '') + '</b>' + (u && a.cta ? '<small>' + esc(a.cta) + '</small>' : '') + '</div><span class="spacts">' + ext(u, 'noopener sponsored') + '</span></div></div>';
       }
-      const f = it.f, u = C.safeUrl(f.website), h = C.hallsIn(f.stand)[0];
+      const f = it.f, u = C.safeUrl(f.website), h = C.hallsIn(f.stand)[0], ini = esc(String(f.name || '?').trim().slice(0, 1).toUpperCase());
       const tr = Number(f.tier) || 1, tn = tr >= 5 ? ['t5', 'Premium'] : tr >= 3 ? ['t3', 'Gold'] : tr >= 2 ? ['t2', 'Silver'] : null;
-      return '<div class="sp"><span class="sptag">' + esc(t('ad')) + '</span>' + (logoUrl(f.logo) ? '<img src="' + esc(logoUrl(f.logo)) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=spic>' + esc(String(f.name || '?').trim().slice(0, 1).toUpperCase()) + '</span>\'">' : '<span class="spic">' + esc(String(f.name || '?').trim().slice(0, 1).toUpperCase()) + '</span>') + '<div class="spb"><b>' + esc(f.name) + (tn ? '<span class="sptier ' + tn[0] + '">' + tn[1] + '</span>' : '') + '</b>' + (f.stand ? ' <small>' + esc(C.T.stand + ' ' + f.stand) + '</small>' : '') +
-        (f.description ? '<small class="spd">' + esc(f.description) + '</small>' : '') + '<span class="spx">' +
-        (u ? '<a class="spa" href="' + esc(u) + '" target="_blank" rel="noopener sponsored">' + esc(C.T.more) + '</a>' : '') +
-        (h ? '<button type="button" data-h="' + esc(h) + '">📍 ' + esc(C.T.map) + '</button>' : '') +
-        (window.NB ? '<button type="button" data-s="' + esc(f.name) + '">☆</button>' : '') + '</span></div></div>';
+      return '<div class="sp">' + head + '<div class="spr">' + (logoUrl(f.logo) ? '<img src="' + esc(logoUrl(f.logo)) + '" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=\'<span class=spic>' + ini + '</span>\'">' : '<span class="spic">' + ini + '</span>') +
+        '<div class="spb"><b>' + esc(f.name) + (tn ? ' <span class="sptier ' + tn[0] + '">' + tn[1] + '</span>' : '') + '</b>' + (f.stand ? '<small>' + esc(C.T.stand + ' ' + f.stand) + '</small>' : '') +
+        (f.description ? '<small class="spd">' + esc(f.description) + '</small>' : '') + '</div><span class="spacts">' + ext(u, 'noopener sponsored') +
+        (window.NB ? '<button type="button" class="spsv" data-s="' + esc(f.name) + '" aria-label="' + esc((window.FW && FW.t('save')) || '☆') + '" title="' + esc((window.FW && FW.t('save')) || '☆') + '">' + I('bookmark', '☆') + '</button>' : '') +
+        (h ? '<button type="button" class="spmap" data-h="' + esc(h) + '" aria-label="' + esc(C.T.map) + '" title="' + esc(C.T.map) + '">' + I('pin', '📍') + '</button>' : '') + '</span></div></div>';
     };
     box.innerHTML = '<div class="spv"><div class="spt">' + list.map(card).join('') + '</div></div>' + (list.length > 1 ? '<div class="spf"><span class="spdots">' + list.map(() => '<i></i>').join('') + '</span><span class="spbar"><i></i></span></div>' : '');
     box.hidden = false;
     const track = box.querySelector('.spt'), dots = [...box.querySelectorAll('.spdots i')], bar = box.querySelector('.spbar i');
     box.querySelectorAll('button[data-h]').forEach((b) => { b.onclick = () => C.showMap([b.dataset.h]); });
-    box.querySelectorAll('button[data-s]').forEach((b) => { b.onclick = () => { const f = (m.featured || []).find((x) => x.name === b.dataset.s); if (f && window.NB) { NB.addCompany(f); b.textContent = '✓'; b.disabled = true; } }; });
+    box.querySelectorAll('button[data-s]').forEach((b) => { b.onclick = () => { const f = (m.featured || []).find((x) => x.name === b.dataset.s); if (f && window.NB) { NB.addCompany(f); b.innerHTML = I('bookmarked', '✓'); b.setAttribute('aria-label', (window.FW && FW.t('saved')) || '✓'); b.disabled = true; } }; });
     if (list.length < 2) return;
     let cur = 0, timer = null, left = 0, startAt = 0, paused = false;
     const rtl = document.documentElement.dir === 'rtl';
@@ -180,7 +184,7 @@
     const list = (m.sectors || []).filter((s) => s.name && !/^sonstig|^other/i.test(s.name));
     if (!list.length) { box.hidden = true; return; }
     const label = (s) => { const p = s.split('/').map((x) => x.trim()); return (L === 'de' ? p[0] : (p[1] || p[0])); };
-    box.innerHTML = '<span class="secl">🔎 ' + esc(t('sectors')) + '</span><div class="secs">' + list.map((s) => '<button type="button" data-s="' + esc(label(s.name)) + '">' + esc(label(s.name)) + ' <small>' + s.n + '</small></button>').join('') + '</div>';
+    box.innerHTML = '<span class="secl">' + I('grid', '🔎') + esc(t('sectors')) + '</span><div class="secs">' + list.map((s) => '<button type="button" data-s="' + esc(label(s.name)) + '">' + esc(label(s.name)) + ' <small>' + s.n + '</small></button>').join('') + '</div>';
     box.querySelectorAll('button').forEach((b) => { b.onclick = () => C.ask(t('secq').replace('{s}', b.dataset.s)); });
   }
 
@@ -188,7 +192,7 @@
   function mic(form, input) {
     const R = window.SpeechRecognition || window.webkitSpeechRecognition; if (!R) return;
     const LC = { de: 'de-DE', en: 'en-GB', ar: 'ar-EG', tr: 'tr-TR', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pl: 'pl-PL', ru: 'ru-RU', zh: 'zh-CN' };
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'mic'; b.title = t('mic'); b.setAttribute('aria-label', t('mic')); b.textContent = '🎤';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'mic'; b.title = t('mic'); b.setAttribute('aria-label', t('mic')); b.innerHTML = I('mic', '🎤');
     form.insertBefore(b, form.querySelector('.send'));
     let rec = null;
     b.onclick = () => {
@@ -208,13 +212,13 @@
     const low = String(text).toLowerCase(), hit = ev.filter((e) => e.title && e.title.length > 6 && low.includes(e.title.toLowerCase())).slice(0, 3);
     if (!hit.length) return;
     let row = d.querySelector('.acts'); if (!row) { row = document.createElement('div'); row.className = 'acts'; d.appendChild(row); }
-    hit.forEach((e) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'act'; b.textContent = '📅 ' + (e.title.length > 34 ? e.title.slice(0, 32) + '…' : e.title) + ' · ' + e.start; b.onclick = () => CAL.openEvent(e.id); row.appendChild(b); });
+    hit.forEach((e) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'act ev'; b.innerHTML = I('cal', '📅') + '<span>' + esc((e.title.length > 34 ? e.title.slice(0, 32) + '…' : e.title) + ' · ' + e.start) + '</span>'; b.onclick = () => CAL.openEvent(e.id); row.appendChild(b); });
   }
 
   function init(ctx) {
     C = ctx; L = S[ctx.L] ? ctx.L : 'en';
-    const tools = document.querySelector('.tools'), hb = document.createElement('button'); hb.type = 'button'; hb.id = 'helpbtn'; hb.title = t('help'); hb.setAttribute('aria-label', t('help')); hb.textContent = '❔';
-    tools.insertBefore(hb, $('lang')); hb.onclick = () => intro(true);
+    const tools = document.querySelector('.tools'), hb = document.createElement('button'); hb.type = 'button'; hb.id = 'helpbtn'; hb.className = 'ib'; hb.title = t('help'); hb.setAttribute('aria-label', t('help')); hb.innerHTML = I('help', '❔');
+    const ref = tools.querySelector('.lang'); if (ref) tools.insertBefore(hb, ref); else tools.appendChild(hb); hb.onclick = () => intro(true);
     mic($('f'), $('q'));
   }
   window.UX = { init, intro, spots, sectors, eventChips, t };

@@ -18,6 +18,7 @@
   };
   let DA = null, EV = [], DAYS = [], CUR = 0, VIEW = 'list', DETAIL = null, TOP = {}, SAVED = new Set(), KEY = '';
   const $ = (id) => document.getElementById(id);
+  const IC = (n, fb) => (window.FW ? FW.I(n) : (fb || ''));
   const t = (k) => ((CT[DA.L] && CT[DA.L][k]) || CT.en[k] || '');
   const tyl = (k) => ((CT[DA.L] && CT[DA.L].ty && CT[DA.L].ty[k]) || CT.en.ty[k] || k);
   const esc = (s) => DA.esc(s);
@@ -36,7 +37,7 @@
     const live = e.date === info.today && mins(e.start) <= info.m && info.m < mins(endOf(e));
     return '<button type="button" class="cev" data-id="' + esc(e.id) + '" data-ty="' + esc(e.type) + '"><span class="ct"><b>' + esc(e.start) + '</b><small>' + esc(endOf(e)) + '</small></span><span class="cb"><span><span class="cty">' + esc(tyl(e.type)) + '</span>' +
       (live ? '<span class="cnow">' + esc(t('now')) + '</span>' : (e.id === nextId ? '<span class="cnow nx">' + esc(t('next')) + '</span>' : '')) + '</span><strong>' + esc(e.title) + '</strong>' +
-      (e.room ? '<small>📍 ' + esc(e.room) + '</small>' : '') + (e.speakers && e.speakers.length ? '<small>🎤 ' + esc(spk(e)) + '</small>' : '') + '</span><span class="cch">›</span></button>';
+      (e.room ? '<small>' + IC('pin', '📍 ') + esc(e.room) + '</small>' : '') + (e.speakers && e.speakers.length ? '<small>' + IC('user', '🎤 ') + esc(spk(e)) + '</small>' : '') + '</span><span class="cch">' + IC('chev', '›') + '</span></button>';
   }
   function listHtml() {
     const info = nowInfo(), nx = EV.filter((e) => e.date === info.today && mins(e.start) > info.m)[0], nextId = nx && nx.id, multi = DAYS.length > 1;
@@ -45,17 +46,17 @@
       (EV.filter((e) => e.date === d).map((e) => card(e, info, nextId)).join('') || '<p class="cnone">' + esc(t('none')) + '</p>') + '</section>').join('');
     const note = DA.meta().program.note;
     return '<div class="ctabs">' + (multi ? '<button type="button" class="cnav" data-nav="-1" aria-label="‹">‹</button>' : '') + '<div class="cdays" role="tablist">' + tabs + '</div>' + (multi ? '<button type="button" class="cnav" data-nav="1" aria-label="›">›</button>' : '') + '</div>' +
-      '<div class="cpanes">' + panes + '</div>' + (multi ? '<p class="chint">' + esc(t('hint')) + '</p>' : '') + (note ? '<p class="cnote">ℹ️ ' + esc(note) + '</p>' : '');
+      '<div class="cpanes">' + panes + '</div>' + (multi ? '<p class="chint">' + esc(t('hint')) + '</p>' : '') + (note ? '<p class="cnote">' + IC('info', 'ℹ️ ') + esc(note) + '</p>' : '');
   }
   function detailHtml(e) {
     const hl = hallOf(e.room), lay = DA.meta().layout, hasMap = hl && lay && (lay.halls || []).some((h) => h.id === hl), saved = SAVED.has(e.id);
-    return '<button type="button" class="cback" data-a="back">‹ ' + esc(t('back')) + '</button><article class="cdet" data-ty="' + esc(e.type) + '"><span class="cty">' + esc(tyl(e.type)) + '</span><h3>' + esc(e.title) + '</h3>' +
-      '<p class="cm">📅 ' + esc(dt(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) + '<br>🕒 ' + esc(e.start) + ' – ' + esc(endOf(e)) + '</p>' +
-      (e.room ? '<p class="cm">📍 <b>' + esc(e.room) + '</b> ' + (hasMap ? '<button type="button" class="act" data-a="map" data-h="' + esc(hl) + '">' + esc(t('map')) + '</button>' : '') + '</p>' : '') +
+    return '<button type="button" class="cback" data-a="back">' + IC('back', '‹ ') + esc(t('back')) + '</button><article class="cdet" data-ty="' + esc(e.type) + '"><span class="cty">' + esc(tyl(e.type)) + '</span><h3>' + esc(e.title) + '</h3>' +
+      '<p class="cm">' + IC('cal', '📅 ') + esc(dt(e.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) + '<br>' + IC('clock', '🕒 ') + esc(e.start) + ' – ' + esc(endOf(e)) + '</p>' +
+      (e.room ? '<p class="cm">' + IC('pin', '📍 ') + '<b>' + esc(e.room) + '</b> ' + (hasMap ? '<button type="button" class="act" data-a="map" data-h="' + esc(hl) + '">' + esc(t('map')) + '</button>' : '') + '</p>' : '') +
       (e.speakers && e.speakers.length ? '<h4>' + esc(t('spk')) + '</h4><ul class="csp">' + e.speakers.map((s) => '<li><span class="av">' + esc(initials(s.name)) + '</span><span><b>' + esc(s.name) + '</b>' + ([s.role, s.company].filter(Boolean).length ? '<br><small>' + [s.role, s.company].filter(Boolean).map(esc).join(' · ') + '</small>' : '') + '</span></li>').join('') + '</ul>' : '') +
       (e.desc ? '<h4>' + esc(t('topic')) + '</h4><p>' + esc(e.desc) + '</p>' : '') +
-      '<div class="cact"><button type="button" class="act pri" data-a="ask">💬 ' + esc(t('ask')) + '</button><button type="button" class="act" data-a="ics">📅 ' + esc(t('ics')) + '</button>' + (window.NB ? '<button type="button" class="act" data-a="save"' + (saved ? ' disabled' : '') + '>' + (saved ? '✓ ' + esc(t('saved')) : '☆ ' + esc(t('save'))) + '</button>' : '') + '</div></article>' +
-      (DA.meta().program.note ? '<p class="cnote">ℹ️ ' + esc(DA.meta().program.note) + '</p>' : '');
+      '<div class="cact"><button type="button" class="act pri" data-a="ask">' + IC('chat', '💬 ') + esc(t('ask')) + '</button><button type="button" class="act" data-a="ics">' + IC('calplus', '📅 ') + esc(t('ics')) + '</button>' + (window.NB ? '<button type="button" class="act" data-a="save"' + (saved ? ' disabled' : '') + '>' + (saved ? IC('check', '✓ ') + esc(t('saved')) : IC('bookmark', '☆ ') + esc(t('save'))) + '</button>' : '') + '</div></article>' +
+      (DA.meta().program.note ? '<p class="cnote">' + IC('info', 'ℹ️ ') + esc(DA.meta().program.note) + '</p>' : '');
   }
   function render() {
     const box = $('calbox'); box.innerHTML = VIEW === 'detail' && DETAIL ? detailHtml(DETAIL) : listHtml();
@@ -127,7 +128,7 @@
     css();
     const tools = document.querySelector('.tools'), btn = document.createElement('button'); btn.type = 'button'; btn.id = 'calbtn'; btn.title = t('prog'); btn.innerHTML = '📅<span class="nblab"> ' + esc(t('prog')) + '</span>';
     tools.insertBefore(btn, $('nbbtn') || tools.firstChild);
-    const dlg = document.createElement('dialog'); dlg.id = 'cal'; dlg.innerHTML = '<div class="dh"><b>📅 ' + esc(t('prog')) + '</b><button type="button" id="calc">' + esc(DA.T.close) + '</button></div><div id="calbox"></div>'; document.body.appendChild(dlg);
+    const dlg = document.createElement('dialog'); dlg.id = 'cal'; dlg.innerHTML = '<div class="dh"><b>' + esc(t('prog')) + '</b><button type="button" id="calc">' + esc(DA.T.close) + '</button></div><div id="calbox"></div>'; document.body.appendChild(dlg);
     btn.onclick = open; $('calc').onclick = () => dlg.close(); dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     $('calbox').addEventListener('click', onClick);
     dlg.addEventListener('keydown', (e) => { if (VIEW === 'list' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); goDay(CUR + ((e.key === 'ArrowRight') !== rtl() ? 1 : -1), true); } });

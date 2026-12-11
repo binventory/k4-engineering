@@ -1,9 +1,9 @@
 // Service worker of the visitor assistant demo (scope: /demo-ai-agent/).
 // Caches the app shell and the public fair data so the hall plan and the notebook work offline.
 // Never touches the admin area, the chat API or any non-GET request.
-const V = "da-v8";
+const V = "da-v9";
 const SCOPE = "/demo-ai-agent/";
-const SHELL = [SCOPE, SCOPE + "nb.js", SCOPE + "cal.js", SCOPE + "ux.js", SCOPE + "card.js", SCOPE + "rich.js", SCOPE + "skin.css", SCOPE + "logo.png", SCOPE + "icons/icon-192.png", SCOPE + "icons/icon-512.png"];
+const SHELL = [SCOPE, SCOPE + "nb.js", SCOPE + "cal.js", SCOPE + "ux.js", SCOPE + "card.js", SCOPE + "rich.js", SCOPE + "fw.js", SCOPE + "fairway.css", SCOPE + "fairway-mark.svg", SCOPE + "logo.png", SCOPE + "icons/icon-192.png", SCOPE + "icons/icon-512.png"];
 const DATA = ["da-meta", "da-list", "da-plan", "da-manifest"];
 
 self.addEventListener("install", (e) => {
@@ -42,7 +42,7 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (p.startsWith(SCOPE + "ocr/")) { e.respondWith(caches.match(req).then((h) => h || fetch(req).then((r) => { if (r && r.ok) { const cp = r.clone(); caches.open(V).then((c) => c.put(req, cp)).catch(() => {}); } return r; }))); return; } // card scanner files: cache after first use
-  if (p === SCOPE + "nb.js" || p === SCOPE + "cal.js" || p === SCOPE + "ux.js" || p === SCOPE + "card.js") { e.respondWith(networkFirst(req)); return; }
+  if (["nb.js", "cal.js", "ux.js", "card.js", "rich.js", "fw.js", "fairway.css", "fairway-mark.svg"].some((f) => p === SCOPE + f)) { e.respondWith(networkFirst(req)); return; }
   if (p.startsWith(SCOPE + "icons/")) {
     e.respondWith(caches.match(req).then((h) => h || fetch(req)));
   }
