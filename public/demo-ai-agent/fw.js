@@ -78,7 +78,7 @@
     syncTheme();
   }
 
-  // ---------- full screen (desktop / tablet; iPhone Safari has no full-screen API for pages, and there the app already fills the screen) ----------
+  // ---------- full screen (desktop, tablet, Android; iPhone Safari has no full-screen API for pages) ----------
   const fsReq = root.requestFullscreen || root.webkitRequestFullscreen;
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
   let fsBound = false;
@@ -94,7 +94,7 @@
     } catch (e) { /* ignore */ }
   }
   function initFs() {
-    const b = $('fsbtn'); if (!b || !fsReq || document.fullscreenEnabled === false) return;
+    const b = $('fsbtn'); if (!b || !fsReq || document.fullscreenEnabled === false || document.webkitFullscreenEnabled === false) return;
     root.classList.add('can-fs');
     if (!fsBound) {
       fsBound = true; b.onclick = toggleFs;
