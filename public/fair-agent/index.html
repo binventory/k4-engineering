@@ -3,142 +3,205 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KI-Messeassistent per QR-Code – Demo | K4-Engineering</title>
+<title>Fairway – KI-Messeassistent per QR-Code (Demo) | K4-Engineering</title>
 <meta name="description" content="Ein KI-Assistent für Ihre Messe: Besucher scannen einen QR-Code und fragen in ihrer Sprache nach Ausstellern, Hallen und Programm. Ohne Login, ohne App. Jetzt Demo ausprobieren.">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="theme-color" content="#08225c">
-<link rel="icon" href="/demo-ai-agent/icons/icon-192.png">
+<meta name="theme-color" content="#f8fbf9">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/svg+xml" href="/demo-ai-agent/fairway-mark.svg">
+<link rel="icon" type="image/png" href="/demo-ai-agent/icons/icon-192.png">
+<script>try{var th=localStorage.getItem('da_theme');if(th==='dark'||th==='light')document.documentElement.dataset.theme=th;}catch(e){}</script>
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(/fonts/inter-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(/fonts/inter-latin-700-normal.woff2) format('woff2')}
-@font-face{font-family:SG;font-weight:600;font-display:swap;src:url(/fonts/space-grotesk-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:SG;font-weight:700;font-display:swap;src:url(/fonts/space-grotesk-latin-700-normal.woff2) format('woff2')}
-:root{--navy:#08225c;--blue:#0b5fa5;--teal:#12b5c9;--warm:#ff8a3d;--bg:#f3f6fb;--tx:#122033;--mut:#56667b;--bd:#dfe6ee;
- --grad:linear-gradient(135deg,#08225c 0%,#0b5fa5 55%,#0e96aa 100%)}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--tx);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:SG,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1}
+/* Fairway design tokens – same as /demo-ai-agent/fairway.css (Lovable "Fairway Guide") */
+:root{color-scheme:light;
+ --background:#f8fbf9;--foreground:#19221d;--card:#fff;--primary:#176a53;--primary-fg:#fcfcfc;--primary-soft:#def5ec;--accent-fg:#034937;
+ --muted:#edf1f2;--muted-fg:#545c60;--border:#e0e4e6;--frame:#090e11;--stage:#e6edea;
+ --shadow-card:0 1px 2px rgba(12,24,29,.04),0 4px 16px -4px rgba(12,24,29,.08);--shadow-lg:0 30px 60px -20px rgba(9,14,17,.35)}
+:root[data-theme=dark]{color-scheme:dark;
+ --background:#0e1311;--foreground:#f0f2f3;--card:#151a1d;--primary:#69cba3;--primary-fg:#0a1a13;--primary-soft:#1a3127;--accent-fg:#a6e0c6;
+ --muted:#1f2528;--muted-fg:#9fa6aa;--border:rgba(255,255,255,.1);--frame:#000;--stage:#070a08;
+ --shadow-card:0 1px 2px rgba(0,0,0,.3),0 4px 16px -4px rgba(0,0,0,.4);--shadow-lg:0 30px 60px -20px rgba(0,0,0,.7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+ --background:#0e1311;--foreground:#f0f2f3;--card:#151a1d;--primary:#69cba3;--primary-fg:#0a1a13;--primary-soft:#1a3127;--accent-fg:#a6e0c6;
+ --muted:#1f2528;--muted-fg:#9fa6aa;--border:rgba(255,255,255,.1);--frame:#000;--stage:#070a08;
+ --shadow-card:0 1px 2px rgba(0,0,0,.3),0 4px 16px -4px rgba(0,0,0,.4);--shadow-lg:0 30px 60px -20px rgba(0,0,0,.7)}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55;color:var(--foreground);background:var(--background);
+ font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,p,ul{margin:0}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 /* header */
-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 14px rgba(0,0,0,.25)}
-header .wrap{display:flex;align-items:center;gap:14px;height:62px}
-.brand{display:flex;align-items:center;gap:10px;font-family:SG;font-weight:700;font-size:18px;text-decoration:none}
-.brand img{width:34px;height:34px;border-radius:9px}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--background) 86%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex;align-items:center;gap:8px;height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.mark{width:28px;height:32px;flex:none;background:var(--primary);-webkit-mask:url(/demo-ai-agent/fairway-mark.svg) center/contain no-repeat;mask:url(/demo-ai-agent/fairway-mark.svg) center/contain no-repeat}
+.wm{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.wm i{font-style:normal;color:var(--primary)}
+.by{font-size:13px;color:var(--muted-fg);white-space:nowrap}
 .sp{flex:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 17px/1 Inter,sans-serif;text-decoration:none;border-radius:999px;padding:16px 26px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px)}
-.go{background:linear-gradient(135deg,#ff8a3d,#ff5e3a);color:#fff;box-shadow:0 8px 26px rgba(255,110,58,.45)}
-.go:hover{box-shadow:0 12px 34px rgba(255,110,58,.6)}
-.go.sm{padding:11px 18px;font-size:15px;box-shadow:none}
-.ghost{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
-.ghost:hover{background:rgba(255,255,255,.24)}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:999px;background:transparent;color:var(--muted-fg);cursor:pointer}
+.ib:hover{background:var(--muted);color:var(--foreground)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px;border:1px solid transparent;border-radius:16px;font-size:16px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:filter .15s,transform .1s,background .15s,border-color .15s}
+.btn:active{transform:scale(.99)}
+.btn .i{width:18px;height:18px}
+.pri{background:var(--primary);color:var(--primary-fg);box-shadow:var(--shadow-card)}
+.pri:hover{filter:brightness(1.1)}
+.sec{background:var(--card);color:var(--foreground);border-color:var(--border)}
+.sec:hover{border-color:color-mix(in srgb,var(--primary) 40%,transparent);background:var(--primary-soft)}
+.btn.sm{min-height:44px;padding:0 16px;border-radius:12px;font-size:15px}
 /* hero */
-.hero{background:var(--grad);color:#fff;padding:64px 0 76px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;right:-160px;top:-160px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(18,181,201,.55),transparent 65%)}
-.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;position:relative}
-.tag{display:inline-block;font:600 13px/1 Inter;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.15);padding:8px 14px;border-radius:999px;margin-bottom:18px}
-.hero h1{font-size:clamp(34px,5vw,58px);margin-bottom:18px}
-.hero p.lead{font-size:clamp(17px,2vw,21px);color:rgba(255,255,255,.92);max-width:560px;margin-bottom:28px}
-.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.cta .go{font-size:20px;padding:20px 32px;animation:pulse 2.4s infinite}
-@keyframes pulse{0%{box-shadow:0 8px 26px rgba(255,110,58,.45),0 0 0 0 rgba(255,138,61,.55)}70%{box-shadow:0 8px 26px rgba(255,110,58,.45),0 0 0 18px rgba(255,138,61,0)}100%{box-shadow:0 8px 26px rgba(255,110,58,.45),0 0 0 0 rgba(255,138,61,0)}}
-.note{margin-top:16px;font-size:14px;color:rgba(255,255,255,.75)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.chips span{background:rgba(255,255,255,.14);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
-/* qr card */
-.qrcard{background:#fff;color:var(--tx);border-radius:26px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center;max-width:340px;margin-left:auto}
-.qrcard img{width:100%;max-width:240px;display:block;margin:0 auto 12px;border-radius:12px}
-.qrcard b{font:700 18px SG}
-.qrcard small{display:block;color:var(--mut);margin-top:6px;font-size:14px}
+.hero{padding:64px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--primary)}
+.eyebrow span{padding:2px 8px;border-radius:6px;background:var(--primary-soft);color:var(--accent-fg);font-size:11px;letter-spacing:.06em}
+.hero h1{margin-top:16px;font-size:clamp(36px,5.2vw,58px);line-height:1.06;font-weight:700;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.lead{margin-top:20px;max-width:560px;font-size:clamp(17px,1.8vw,20px);line-height:1.6;color:var(--muted-fg)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hint{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--muted-fg)}
+.hint .i{width:16px;height:16px;color:var(--primary)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.pills li{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:14px;font-weight:500}
+.pills .i{width:16px;height:16px;color:var(--primary)}
+/* phone mockup + QR */
+.visual{position:relative;display:flex;justify-content:flex-end;padding:8px 24px 8px 0}
+.device{display:block;width:300px;padding:10px;border-radius:46px;background:var(--frame);box-shadow:var(--shadow-lg);text-decoration:none;transform:rotate(1.5deg);transition:transform .3s}
+.device:hover{transform:rotate(0) translateY(-4px)}
+.device img{display:block;width:100%;height:auto;border-radius:36px;background:var(--background)}
+.shot-d{display:none!important}
+:root[data-theme=dark] .shot-l{display:none!important}:root[data-theme=dark] .shot-d{display:block!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .shot-l{display:none!important}:root:not([data-theme=light]) .shot-d{display:block!important}}
+.qr{position:absolute;left:-48px;bottom:36px;width:180px;padding:14px;border:1px solid var(--border);border-radius:20px;background:var(--card);box-shadow:var(--shadow-card);text-align:center}
+.qr img{display:block;width:112px;height:112px;margin:0 auto 10px;padding:6px;border-radius:12px;background:#fff}
+.qr b{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600;line-height:1.3}
+.qr b .i{width:16px;height:16px;color:var(--primary)}
+.qr small{display:block;margin-top:4px;font-size:12px;line-height:1.4;color:var(--muted-fg)}
 /* sections */
-section{padding:68px 0}
-h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:12px;color:var(--navy)}
-.sub{color:var(--mut);font-size:18px;max-width:680px;margin-bottom:36px}
-.video{background:#0a1630;border-radius:24px;overflow:hidden;box-shadow:0 22px 60px rgba(8,34,92,.35);max-width:960px;margin:0 auto}
-.video video{display:block;width:100%;height:auto;background:#000}
-.center{text-align:center}
-.center .sub{margin-left:auto;margin-right:auto}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:#fff;border:1px solid var(--bd);border-radius:20px;padding:26px;box-shadow:0 1px 2px rgba(16,32,56,.05),0 8px 24px rgba(16,32,56,.06)}
-.card .ic{width:50px;height:50px;border-radius:14px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:24px;margin-bottom:16px}
-.card h3{font-size:21px;margin-bottom:8px;color:var(--navy)}
-.card p{color:var(--mut);font-size:16px}
-.card.eu{background:var(--grad);color:#fff;border:0}
-.card.eu h3,.card.eu p{color:#fff}
-.card.eu .ic{background:rgba(255,255,255,.2)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
-.step{background:#fff;border-radius:20px;padding:26px 26px 26px 26px;border:1px solid var(--bd);position:relative}
-.step:before{counter-increment:s;content:counter(s);position:absolute;top:-18px;left:24px;width:40px;height:40px;border-radius:50%;background:var(--warm);color:#fff;font:700 20px/40px SG;text-align:center;box-shadow:0 6px 16px rgba(255,138,61,.5)}
-.step h3{font-size:20px;margin:8px 0;color:var(--navy)}
-.step p{color:var(--mut)}
-.alt{background:#fff}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
-.list{list-style:none;padding:0;display:grid;gap:12px}
-.list li{display:flex;gap:12px;font-size:17px}
-.list li:before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;margin-top:1px}
-.band{background:var(--grad);color:#fff;text-align:center;padding:72px 0}
-.band h2{color:#fff}
-.band p{color:rgba(255,255,255,.9);font-size:19px;margin:0 auto 28px;max-width:640px}
+section.sec{padding:80px 0}
+.alt{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.kick{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--primary)}
+h2{margin-top:10px;font-size:clamp(28px,3.4vw,40px);line-height:1.15;font-weight:700;letter-spacing:-.02em}
+.sub{margin-top:12px;max-width:640px;font-size:18px;line-height:1.6;color:var(--muted-fg)}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+.video{max-width:960px;margin:36px auto 0;overflow:hidden;border:1px solid var(--border);border-radius:24px;background:#000;box-shadow:var(--shadow-lg)}
+.video video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.after{margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.card{padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:var(--shadow-card)}
+.alt .card{background:var(--background)}
+.ic{display:grid;place-items:center;width:48px;height:48px;margin-bottom:16px;border-radius:12px;background:var(--primary-soft);color:var(--primary)}
+.ic .i{width:24px;height:24px}
+.card h3{font-size:18px;font-weight:600;line-height:1.3}
+.card p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--muted-fg)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;padding:0;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--card);box-shadow:var(--shadow-card);counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;margin-bottom:16px;border-radius:12px;background:var(--primary);color:var(--primary-fg);font-size:18px;font-weight:700}
+.steps h3{font-size:18px;font-weight:600}
+.steps p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--muted-fg)}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.list{display:grid;gap:16px;margin-top:28px;padding:0;list-style:none}
+.list li{display:flex;gap:14px;font-size:16px;line-height:1.55}
+.list .ic{width:40px;height:40px;margin:0;border-radius:10px}
+.list .ic .i{width:20px;height:20px}
+.list b{display:block;font-weight:600}
+.list span{color:var(--muted-fg)}
+.eu{padding:32px;border-radius:24px;background:var(--primary);color:var(--primary-fg);box-shadow:var(--shadow-lg)}
+.eu .ic{background:color-mix(in srgb,var(--primary-fg) 16%,transparent);color:var(--primary-fg)}
+.eu h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.eu p{margin-top:10px;font-size:16px;line-height:1.65;opacity:.92}
+/* closing call to action */
+.band{padding:24px 0 88px}
+.band .box{padding:56px 32px;border-radius:28px;background:var(--primary-soft);text-align:center}
+.band h2{margin-top:0}
+.band p{max-width:620px;margin:12px auto 0;font-size:18px;line-height:1.6;color:var(--muted-fg)}
 .band .cta{justify-content:center}
-.contact{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:30px;font-size:16px}
-.contact a{color:#fff;font-weight:600}
-footer{background:var(--navy);color:rgba(255,255,255,.78);padding:30px 0;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-footer a{color:rgba(255,255,255,.9)}
+.contact{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 24px;margin-top:28px;font-size:15px;color:var(--muted-fg)}
+.contact a{display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-weight:600;text-decoration:none}
+.contact .i{width:16px;height:16px}
+footer{padding:28px 0 32px;border-top:1px solid var(--border);font-size:14px;color:var(--muted-fg)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
+footer a{color:inherit}
 .sticky{display:none}
-@media(max-width:860px){
- .hero{padding:44px 0 56px}
- .hero .wrap{grid-template-columns:1fr}
- .qrcard{display:none}
- .grid,.steps,.split{grid-template-columns:1fr}
- .steps{gap:34px}
- section{padding:52px 0}
- header .go.sm{display:none}
- .sticky{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:30}
- .sticky .btn{width:100%;font-size:18px;padding:17px}
+@media (max-width:900px){
+ .hero{padding:40px 0 48px}
+ .hero .wrap,.split{grid-template-columns:1fr}
+ .hero .wrap{gap:40px}
+ .visual{padding:0;justify-content:center}
+ .qr{display:none}
+ .device{width:min(300px,78vw);transform:none}
+ .grid,.steps{grid-template-columns:1fr}
+ section.sec{padding:56px 0}
+ .nav .btn,.by{display:none}
+ .cta .btn{flex:1 1 100%}
+ .sticky{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30}
+ .sticky .btn{width:100%;box-shadow:0 12px 28px -8px rgba(9,14,17,.45)}
  body{padding-bottom:84px}
- .cta .go{width:100%}
+ .band .box{padding:40px 20px}
 }
-@media(prefers-reduced-motion:reduce){.cta .go{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.device,.btn{transition:none}}
 </style>
 </head>
 <body>
-<header>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs><symbol id="i-award" viewBox="0 0 24 24"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88l.7.71-2.82 2.82"/></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.8v16.4a.8.8 0 0 0 1.2.7l13.4-8.2a.8.8 0 0 0 0-1.4L7.2 3.1a.8.8 0 0 0-1.2.7Z" fill="currentColor"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></symbol><symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol></defs></svg>
+<header class="nav">
  <div class="wrap">
-  <a class="brand" href="#top"><img src="/demo-ai-agent/icons/icon-192.png" alt="" width="34" height="34"><span>K4-Engineering</span></a>
+  <a class="brand" href="#top" aria-label="Fairway"><span class="mark" aria-hidden="true"></span><span class="wm">Fairway<i>.</i></span></a>
+  <span class="by">von K4-Engineering</span>
   <span class="sp"></span>
-  <a class="btn go sm demo-link" href="/demo-ai-agent/?fair=demo">▶ Demo öffnen</a>
+  <button type="button" class="ib" id="themebtn" aria-label="Dunkles Design" title="Dunkles Design"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg></button>
+  <a class="btn pri sm demo-link" href="/demo-ai-agent/?fair=demo"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Demo öffnen</a>
  </div>
 </header>
 
 <main id="top">
-<div class="hero">
+<section class="hero">
  <div class="wrap">
   <div>
-   <span class="tag">KI-Messeassistent</span>
-   <h1>Ihre Messe antwortet – per QR-Code, in jeder Sprache.</h1>
+   <p class="eyebrow">KI-Messeassistent <span>Demo</span></p>
+   <h1>Ihre Messe antwortet – <em>per QR‑Code, in jeder Sprache.</em></h1>
    <p class="lead">Besucher scannen, fragen und finden: Aussteller, Hallen, Stände und Programm. Ohne Login, ohne App. Dazu ein persönlicher Messebericht und Werbeplätze für Ihre Aussteller.</p>
    <div class="cta">
-    <a class="btn go demo-link" href="/demo-ai-agent/?fair=demo">▶ Demo jetzt ausprobieren</a>
-    <a class="btn ghost" href="#video">Video ansehen · 2 Min.</a>
+    <a class="btn pri demo-link" href="/demo-ai-agent/?fair=demo"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Demo jetzt ausprobieren</a>
+    <a class="btn sec" href="#video">Video ansehen · 2 Min.</a>
    </div>
-   <p class="note">Läuft direkt im Browser – am besten am Smartphone. Beispielmesse mit erfundenen Daten.</p>
-   <div class="chips"><span>Kein Login</span><span>Jede Sprache</span><span>Messebericht (PDF)</span><span>Weniger Druckwerk</span></div>
+   <p class="hint"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Läuft direkt im Browser – am besten am Smartphone. Beispielmesse mit erfundenen Daten.</p>
+   <ul class="pills">
+    <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Kein Login</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Jede Sprache</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Messebericht (PDF)</li>
+    <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Weniger Druckwerk</li>
+   </ul>
   </div>
-  <div class="qrcard">
-   <img src="qr.svg" alt="QR-Code zur Demo">
-   <b>Am Rechner? Mit dem Handy scannen.</b>
-   <small>So kommen Ihre Besucher in die Messe-App – ohne etwas zu installieren.</small>
+  <div class="visual">
+   <a class="device demo-link" href="/demo-ai-agent/?fair=demo" aria-label="Demo öffnen">
+    <img class="shot-l" src="app-answer-light.webp" width="600" height="1298" alt="Der Assistent auf dem Smartphone: Frage nach Cobots, Antwort mit Aussteller, Halle und Stand">
+    <img class="shot-d" src="app-answer-dark.webp" width="600" height="1298" alt="" loading="lazy">
+   </a>
+   <div class="qr">
+    <img src="qr.svg" alt="QR-Code zur Demo" width="120" height="120">
+    <b><svg class="i" aria-hidden="true"><use href="#i-qr"/></svg>Am Rechner? Mit dem Handy scannen.</b>
+    <small>So kommen Ihre Besucher in die Messe-App – ohne etwas zu installieren.</small>
+   </div>
   </div>
  </div>
-</div>
+</section>
 
-<section id="video" class="center">
+<section id="video" class="sec alt center">
  <div class="wrap">
+  <p class="kick">Video</p>
   <h2>In 2 Minuten erklärt</h2>
   <p class="sub">So erleben Besucher die Demo-Messe: vom QR-Code bis zum persönlichen Messebericht.</p>
   <div class="video">
@@ -147,83 +210,89 @@ footer a{color:rgba(255,255,255,.9)}
     Ihr Browser kann das Video nicht abspielen. <a href="demo.mp4">Video herunterladen</a>
    </video>
   </div>
-  <p style="margin-top:28px"><a class="btn go demo-link" href="/demo-ai-agent/?fair=demo">▶ Selbst ausprobieren</a></p>
+  <p class="after"><a class="btn pri demo-link" href="/demo-ai-agent/?fair=demo"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Selbst ausprobieren</a></p>
  </div>
 </section>
 
-<section class="alt">
+<section class="sec">
  <div class="wrap">
+  <p class="kick">Für Besucher</p>
   <h2>Was Ihre Besucher bekommen</h2>
   <p class="sub">Alles, was sie auf einer Messe suchen – in einer Antwort statt in 200 Seiten Katalog.</p>
   <div class="grid">
-   <div class="card"><div class="ic">💬</div><h3>Fragen statt Suchen</h3><p>„Wer bietet Cobots für kleine Firmen an?“ Der Assistent nennt passende Aussteller mit Halle und Stand.</p></div>
-   <div class="card"><div class="ic">🌍</div><h3>Jede Sprache</h3><p>Oberfläche, Antworten, Programm und Werbung wechseln mit der Sprache des Besuchers mit.</p></div>
-   <div class="card"><div class="ic">📍</div><h3>Hallenplan mit Merkliste</h3><p>Firmen merken, in der Halle antippen, alle Aussteller der Halle sehen. Interaktiv statt Papierplan.</p></div>
-   <div class="card"><div class="ic">📅</div><h3>Programm im Kalender</h3><p>Jeder Vortrag mit Ort und Sprecher – mit einem Tipp im Kalender, inklusive Erinnerung.</p></div>
-   <div class="card"><div class="ic">📇</div><h3>Visitenkarten &amp; Notizen</h3><p>Karte fotografieren, Kontakt wird erkannt und dem Stand zugeordnet. Notizen bleiben auf dem Gerät.</p></div>
-   <div class="card"><div class="ic">📄</div><h3>Persönlicher Messebericht</h3><p>Am Ende ein PDF mit allen gemerkten Firmen, Kontakten, Notizen und Terminen.</p></div>
+   <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></div><h3>Fragen statt Suchen</h3><p>„Wer bietet Cobots für kleine Firmen an?“ Der Assistent nennt passende Aussteller mit Halle und Stand.</p></div>
+   <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></div><h3>Jede Sprache</h3><p>Oberfläche, Antworten, Programm und Werbung wechseln mit der Sprache des Besuchers mit.</p></div>
+   <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></div><h3>Hallenplan mit Merkliste</h3><p>Firmen merken, in der Halle antippen, alle Aussteller der Halle sehen. Interaktiv statt Papierplan.</p></div>
+   <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg></div><h3>Programm im Kalender</h3><p>Jeder Vortrag mit Ort und Sprecher – mit einem Tipp im Kalender, inklusive Erinnerung.</p></div>
+   <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></div><h3>Visitenkarten &amp; Notizen</h3><p>Karte fotografieren, Kontakt wird erkannt und dem Stand zugeordnet. Notizen bleiben auf dem Gerät.</p></div>
+   <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg></div><h3>Persönlicher Messebericht</h3><p>Am Ende ein PDF mit allen gemerkten Firmen, Kontakten, Notizen und Terminen.</p></div>
   </div>
  </div>
 </section>
 
-<section>
+<section class="sec alt">
  <div class="wrap">
+  <p class="kick">Start</p>
   <h2>So einfach geht es los</h2>
   <p class="sub">Keine Registrierung, keine Installation.</p>
-  <div class="steps">
-   <div class="step"><h3>QR-Code scannen</h3><p>Am Eingang, im Katalog oder auf der Eintrittskarte. Die Messe öffnet sich im Browser.</p></div>
-   <div class="step"><h3>Fragen &amp; merken</h3><p>Der Assistent antwortet in der gewählten Sprache. Interessante Firmen und Vorträge werden gemerkt.</p></div>
-   <div class="step"><h3>Messebericht mitnehmen</h3><p>Alles auf einen Blick als PDF. Nach Messeende werden die Daten gelöscht.</p></div>
-  </div>
+  <ol class="steps">
+   <li><h3>QR-Code scannen</h3><p>Am Eingang, im Katalog oder auf der Eintrittskarte. Die Messe öffnet sich im Browser.</p></li>
+   <li><h3>Fragen &amp; merken</h3><p>Der Assistent antwortet in der gewählten Sprache. Interessante Firmen und Vorträge werden gemerkt.</p></li>
+   <li><h3>Messebericht mitnehmen</h3><p>Alles auf einen Blick als PDF. Nach Messeende werden die Daten gelöscht.</p></li>
+  </ol>
  </div>
 </section>
 
-<section class="alt">
+<section class="sec">
  <div class="wrap">
+  <p class="kick">Ihre Version</p>
   <h2>Auf Ihre Messe zugeschnitten</h2>
   <p class="sub">Die Demo ist nur der Anfang. Ihre Version richte ich mit Ihren Daten ein – und passe Funktionen an Ihre Wünsche an.</p>
   <div class="grid">
-   <div class="card"><div class="ic">🎨</div><h3>Ihr Auftritt</h3><p>Name, Logo, Farben und Texte Ihrer Messe. Der QR-Code führt direkt auf Ihre Version.</p></div>
-   <div class="card"><div class="ic">🗂️</div><h3>Ihre Daten</h3><p>Ausstellerliste, Hallenplan, Programm und Service-Infos – aus Excel, PDF oder Ihrer Website übernommen.</p></div>
-   <div class="card"><div class="ic">🧩</div><h3>Funktionen nach Wunsch</h3><p>Funktionen lassen sich ändern, verbessern oder ergänzen – z. B. Ticket-Link, Freigelände, Gewinnspiel oder Termine mit Ausstellern.</p></div>
+   <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-palette"/></svg></div><h3>Ihr Auftritt</h3><p>Name, Logo, Farben und Texte Ihrer Messe. Der QR-Code führt direkt auf Ihre Version.</p></div>
+   <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-database"/></svg></div><h3>Ihre Daten</h3><p>Ausstellerliste, Hallenplan, Programm und Service-Infos – aus Excel, PDF oder Ihrer Website übernommen.</p></div>
+   <div class="card"><div class="ic"><svg class="i" aria-hidden="true"><use href="#i-puzzle"/></svg></div><h3>Funktionen nach Wunsch</h3><p>Funktionen lassen sich ändern, verbessern oder ergänzen – z. B. Ticket-Link, Freigelände, Gewinnspiel oder Termine mit Ausstellern.</p></div>
   </div>
  </div>
 </section>
 
-<section>
+<section class="sec alt">
  <div class="wrap split">
   <div>
-   <h2>Für Veranstalter: weniger Papier, neue Einnahmen</h2>
-   <p class="sub" style="margin-bottom:22px">Der Assistent ist günstig, schnell eingerichtet und bringt Ihrer Messe einen Vorsprung.</p>
+   <p class="kick">Für Veranstalter</p>
+   <h2>Weniger Papier, neue Einnahmen</h2>
+   <p class="sub">Der Assistent ist günstig, schnell eingerichtet und bringt Ihrer Messe einen Vorsprung.</p>
    <ul class="list">
-    <li><span><b>Werbeplätze für Aussteller:</b> Anzeigen im Assistenten, ähnlich wie im Printkatalog – als zusätzliche Einnahme für Sie.</span></li>
-    <li><span><b>Weniger Druckwerk:</b> Hallenpläne, Ausstellerlisten und Programm digital und immer aktuell.</span></li>
-    <li><span><b>Mehrsprachig ohne Mehraufwand:</b> Auch internationale Besucher finden sich zurecht.</span></li>
-    <li><span><b>Zu den Ersten gehören:</b> Ein KI-Assistent ist auf Messen noch selten – ein Pluspunkt für Ihr Image.</span></li>
+    <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-coins"/></svg></span><div><b>Werbeplätze für Aussteller</b><span>Anzeigen im Assistenten, ähnlich wie im Printkatalog – als zusätzliche Einnahme für Sie.</span></div></li>
+    <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-leaf"/></svg></span><div><b>Weniger Druckwerk</b><span>Hallenpläne, Ausstellerlisten und Programm digital und immer aktuell.</span></div></li>
+    <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span><div><b>Mehrsprachig ohne Mehraufwand</b><span>Auch internationale Besucher finden sich zurecht.</span></div></li>
+    <li><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-award"/></svg></span><div><b>Zu den Ersten gehören</b><span>Ein KI-Assistent ist auf Messen noch selten – ein Pluspunkt für Ihr Image.</span></div></li>
    </ul>
   </div>
-  <div class="card eu">
-   <div class="ic">🇪🇺</div>
+  <div class="eu">
+   <div class="ic"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg></div>
    <h3>Ihre Version: europäische KI</h3>
    <p>In Ihrer Version läuft die KI auf europäischen Servern in Deutschland – nur europäische KI-Dienste, keine US- oder chinesischen APIs. Es ist kein Login nötig, und alle Daten werden nach Messeende gelöscht. Der Preis richtet sich nach Größe und Besucherzahl Ihrer Messe – gern besprechen wir ihn im Gespräch.</p>
   </div>
  </div>
 </section>
 
-<div class="band">
+<section class="band">
  <div class="wrap">
-  <h2>Probieren Sie es selbst aus.</h2>
-  <p>Zwei Minuten am Smartphone – und Sie wissen, wie Ihre Besucher die Messe erleben würden.</p>
-  <div class="cta">
-   <a class="btn go demo-link" href="/demo-ai-agent/?fair=demo">▶ Demo jetzt öffnen</a>
-   <a class="btn ghost" href="mailto:kareem@k4-engineering.eu?subject=15%20Minuten%20zum%20KI-Messeassistenten&amp;body=Guten%20Tag%20Herr%20Abdelwahab%2C%0A%0Agern%20spreche%20ich%20mit%20Ihnen%2015%20Minuten%20%C3%BCber%20den%20KI-Messeassistenten.%0A">15 Minuten sprechen</a>
-  </div>
-  <div class="contact">
-   <span>Kareem Abdelwahab · K4-Engineering, Augsburg</span>
-   <a href="mailto:kareem@k4-engineering.eu">kareem@k4-engineering.eu</a>
+  <div class="box">
+   <h2>Probieren Sie es selbst aus.</h2>
+   <p>Zwei Minuten am Smartphone – und Sie wissen, wie Ihre Besucher die Messe erleben würden.</p>
+   <div class="cta">
+    <a class="btn pri demo-link" href="/demo-ai-agent/?fair=demo"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Demo jetzt öffnen</a>
+    <a class="btn sec" href="mailto:kareem@k4-engineering.eu?subject=15%20Minuten%20zum%20KI-Messeassistenten&amp;body=Guten%20Tag%20Herr%20Abdelwahab%2C%0A%0Agern%20spreche%20ich%20mit%20Ihnen%2015%20Minuten%20%C3%BCber%20den%20KI-Messeassistenten.%0A">15 Minuten sprechen</a>
+   </div>
+   <div class="contact">
+    <span>Kareem Abdelwahab · K4-Engineering, Augsburg</span>
+    <a href="mailto:kareem@k4-engineering.eu"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>kareem@k4-engineering.eu</a>
+   </div>
   </div>
  </div>
-</div>
+</section>
 </main>
 
 <footer>
@@ -233,7 +302,7 @@ footer a{color:rgba(255,255,255,.9)}
  </div>
 </footer>
 
-<div class="sticky"><a class="btn go demo-link" href="/demo-ai-agent/?fair=demo">▶ Demo jetzt ausprobieren</a></div>
+<div class="sticky"><a class="btn pri demo-link" href="/demo-ai-agent/?fair=demo"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>Demo jetzt ausprobieren</a></div>
 
 <script>
 // Pass the ?ref=… value of the email link on to the demo (shows which organiser opened it; no tracking pixel, no cookies).
@@ -242,6 +311,16 @@ try{
   if(ref){ref=ref.replace(/[^A-Za-z0-9_.-]/g,'').slice(0,40);
     document.querySelectorAll('a.demo-link').forEach(function(a){a.href=a.getAttribute('href')+'&ref='+encodeURIComponent(ref)});}
 }catch(e){}
+// Light / dark: same switch and stored choice as the demo
+(function(){
+  var r=document.documentElement, b=document.getElementById('themebtn'), mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+  function dark(){return r.dataset.theme?r.dataset.theme==='dark':!!(mq&&mq.matches);}
+  function sync(){var d=dark(),l=d?'Helles Design':'Dunkles Design';b.innerHTML='<svg class="i" aria-hidden="true"><use href="#i-'+(d?'sun':'moon')+'"/></svg>';b.setAttribute('aria-label',l);b.title=l;
+    var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(r).getPropertyValue('--background').trim()||(d?'#0e1311':'#f8fbf9');}
+  b.addEventListener('click',function(){var n=dark()?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('da_theme',n);}catch(e){}sync();});
+  if(mq&&mq.addEventListener)mq.addEventListener('change',sync);
+  sync();
+})();
 </script>
 </body>
 </html>
