@@ -185,7 +185,53 @@ function DatenschutzPage() {
         </p>
       </Section>
 
-      <Section title="11. Ihre Rechte">
+      <Section title="11. Demo des KI-Messeassistenten (/demo-ai-agent/)" id="ki-demo">
+        <p>
+          Die Demo unseres Messeassistenten funktioniert ohne Anmeldung und ohne Cookies.{" "}
+          <strong>Fragen im Chat:</strong> Ihre Frage und die letzten Nachrichten des laufenden
+          Gesprächs werden über unsere Server-Funktion bei Netlify an den KI-Dienst{" "}
+          <strong>Groq, Inc.</strong> (USA) übertragen, der die Antwort erzeugt. Wir speichern das
+          Gespräch nicht. Groq speichert Anfragen nach eigenen Angaben standardmäßig nicht; zur
+          Fehlersuche oder bei Verdacht auf Missbrauch können sie dort bis zu 30 Tage protokolliert
+          werden. Für die Übermittlung in die USA verweist Groq auf EU-Standardvertragsklauseln.
+          Bitte geben Sie im Chat keine vertraulichen oder sensiblen Daten ein.
+        </p>
+        <p>
+          <strong>Spracheingabe:</strong> Wenn Sie das Mikrofon nutzen, wandelt die Spracherkennung
+          Ihres Browsers die Aufnahme in Text um. Je nach Browser wird die Aufnahme dafür an den
+          Hersteller des Browsers übertragen (zum Beispiel Google oder Apple). Wir erhalten nur den
+          erkannten Text.
+        </p>
+        <p>
+          <strong>Visitenkarten-Scan:</strong> Nur wenn Sie eine Visitenkarte scannen, wird das Foto
+          zur Texterkennung an <strong>LlamaParse</strong> (LlamaIndex, Inc., USA) übertragen und der
+          erkannte Text von dem oben genannten KI-Dienst in Felder sortiert. Wir speichern weder Foto
+          noch Text und löschen beides bei LlamaParse direkt nach der Erkennung; gelingt das nicht,
+          löscht der Anbieter die Daten nach eigenen Angaben nach 48 Stunden. Ist der Dienst nicht
+          erreichbar, liest Ihr Gerät die Karte selbst. Bitte scannen Sie nur Karten, die Ihnen
+          überlassen wurden.
+        </p>
+        <p>
+          <strong>Notizbuch:</strong> Gemerkte Firmen, Kontakte, Notizen, Fotos und Ihre
+          Einstellungen (Sprache, Design) liegen ausschließlich im Speicher Ihres Browsers und
+          werden nicht an uns übertragen. Sie können alles jederzeit in der Demo oder in den
+          Browser-Einstellungen löschen. Die Speicherung ist für die von Ihnen gewünschte Funktion
+          unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).
+        </p>
+        <p>
+          <strong>Schutz vor Missbrauch:</strong> Damit die Demo nicht überlastet wird, zählen wir
+          Anfragen je Gerät und Stunde. Dafür speichern wir statt der IP-Adresse einen täglich
+          wechselnden Prüfwert (HMAC) in unserer Datenbank bei Supabase (Rechenzentrum Frankfurt am
+          Main). Diese Zähler werden nach zwei Tagen beim nächsten Aufruf der Demo gelöscht. Außerdem
+          zählen wir ohne Personenbezug, wie viele Fragen pro Messe und Tag gestellt werden.
+        </p>
+        <p>
+          Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, die Demo
+          bereitzustellen und vor Missbrauch zu schützen).
+        </p>
+      </Section>
+
+      <Section title="12. Ihre Rechte">
         <p>
           Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung
           (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20).
@@ -210,7 +256,7 @@ function DatenschutzPage() {
         </p>
       </Section>
 
-      <Section title="12. Weitere Hinweise">
+      <Section title="13. Weitere Hinweise">
         <p>
           Wir treffen keine automatisierten Entscheidungen im Sinne von Art. 22 DSGVO. Sie sind
           nicht verpflichtet, uns personenbezogene Daten bereitzustellen; ohne Kontaktdaten können
@@ -227,6 +273,15 @@ function DatenschutzPage() {
           tracking cookies; fonts are self-hosted. Videos from LinkedIn and Vimeo are only loaded
           after you click "Load video" (consent, Art. 6(1)(a) GDPR). Our mailbox is hosted by Zoho
           (EU data centres); we also use a Google Mail account and Google Sheets.
+        </p>
+        <p>
+          Demo of the AI fair assistant (/demo-ai-agent/): no login, no cookies. Your questions are
+          sent through our server function to the AI service Groq, Inc. (USA) to be answered; we do
+          not store the conversation. Voice input uses the speech recognition of your browser, which
+          may send the recording to the browser's maker. A business card is only sent to LlamaParse
+          (LlamaIndex, Inc., USA) if you scan one, and deleted there right after the text has been
+          read. The notebook stays in your browser. To prevent misuse we count requests with a daily
+          changing keyed hash instead of your IP address (legal basis: Art. 6(1)(f) GDPR).
         </p>
         <p>
           Before trade fairs we contact exhibitors about developing an interactive 3D prototype
