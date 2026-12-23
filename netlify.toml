@@ -5,9 +5,49 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Fair-Agent demo: never index, no framing
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Fair-Agent demo (/demo-ai-agent/): never index, no framing by other sites.
+# The page may only talk to this site (connect-src 'self'): notebook, contacts and photos cannot leave the device by mistake.
+# 'wasm-unsafe-eval' and blob: are needed by the business-card reader that runs on the phone (ocr/).
 [[headers]]
   for = "/demo-ai-agent/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive"
-    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(self), microphone=(self), fullscreen=(self), geolocation=(), payment=(), usb=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+
+[[headers]]
+  for = "/fair-agent/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    X-Frame-Options = "SAMEORIGIN"
+
+# Files that never change under the same name
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/demo-ai-agent/ocr/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+# Offers for single customers must not appear in search engines
+[[headers]]
+  for = "/baum-bonheur-offer/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+[[headers]]
+  for = "/osterrath-offer/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+[[headers]]
+  for = "/protos-demo/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
