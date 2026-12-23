@@ -1,4 +1,4 @@
-import { LANGS, basePrompt, bump, cdn, checkStands, clientIp, fairFast, getSetting, ipHash, json, later, llmChat, llmConf, llmStream, mentioned, needsRetrieval, retrieve, secretsFast, sectorList, settingsFast, slugOk, sweep, turnPrompt, understand } from "../lib/da.mjs";
+import { LANGS, basePrompt, bump, cdn, clientIp, fairFast, getSetting, ipHash, json, later, llmChat, llmConf, llmStream, mentioned, needsRetrieval, proofread, retrieve, secretsFast, sectorList, settingsFast, slugOk, sweep, turnPrompt, understand } from "../lib/da.mjs";
 
 // Answers a visitor.
 //   POST {fair, lang, messages}             -> {reply, lang, cards}
@@ -41,7 +41,7 @@ function prompt(fair, talk, q, ui) {
   return {
     msgs: [{ role: "system", content: basePrompt(fair) }, ...talk, { role: "system", content: turnPrompt(fair, fit, q, ui) }],
     result(text) {
-      const reply = checkStands(text, exh);
+      const reply = proofread(text, exh, q.lang);
       let cards = []; try { cards = mentioned(reply, fit.length < exh.length ? [...fit, ...exh] : exh); } catch { /* cards are optional */ }
       return { reply, lang: q.lang, cards };
     },

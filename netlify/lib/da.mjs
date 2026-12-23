@@ -427,7 +427,7 @@ export function basePrompt(fair) {
 
 RULES
 1. Use only the data in this prompt. Never invent companies, stands, dates, prices, speakers or links.
-2. Exhibitors: one bullet each in the form "- **Company name** – 1-B13 – one short reason". Copy the stand exactly as given (hall number, hyphen, stand), never split it. Up to 6 companies unless the visitor asks for more. No website links: the app shows a card with website, map and save button for every company you name.
+2. Exhibitors: one bullet each in the form "- **Company name** – 1-B13 – one short reason". Copy the stand exactly as given (hall number, hyphen, stand), never split it. Only companies that really fit, best match first: one good match is better than six weak ones. Up to 6 unless the visitor asks for more. No website links: the app shows a card with website, map and save button for every company you name.
 3. No exact match: say so in one short sentence, then suggest the closest exhibitors or sectors from the data and why they fit (e.g. drone rotors -> motor makers, magnets, winding, lightweight parts). Refer to the organiser (${fair.organiser_contact || "the organiser"}) only for tickets, prices, opening hours or other facts that are missing here.
 4. Sessions: weekday, date, time, title, room.
 5. Overview questions ("which sectors", "what kinds of companies"): say how many sectors there are and list ALL of them with their number of exhibitors, largest first.
@@ -488,17 +488,24 @@ export const ipHash = (ip) => createHmac("sha256", env("SESSION_SECRET") || env(
 const LEGAL = /\b(gmbh|ag|kg|co|se|sa|srl|spa|ltd|limited|inc|llc|bv|nv|sas|sarl|oy|ab|as|s\.?a\.?|mbh|ug|ohg|e\.?k|plc|group|holding|international)\b/g;
 const core = (n) => norm(n).replace(LEGAL, " ").replace(/\s+/g, " ").trim();
 const STAND = /\d{1,2}\s?[-‐‑–]\s?[A-Z]\d{1,3}(?![0-9A-Za-z])/g, plain = (v) => v.replace(/\s/g, "").replace(/[‐‑–]/, "-");
-// Language models sometimes mix up a stand number. In "**Company** … 1-A02 …" the first stand behind a company name
-// must be one of its own stands; otherwise it is replaced by the one from the exhibitor list.
-export function checkStands(reply, list) {
-  const own = new Map();
-  for (const e of list) { const c = core(e.name || ""), st = String(e.stand || "").match(STAND); if (c && st) own.set(c, [...(own.get(c) || []), ...st.map(plain)]); }
-  return reply.split(/(\*\*[^*\n]+\*\*)/).map((part, i, all) => {
-    const st = i % 2 === 0 && i > 0 ? own.get(core(all[i - 1])) : null;
-    if (!st) return part;
-    let first = true;
-    return part.replace(STAND, (x) => { if (!first) return x; first = false; if (st.includes(plain(x))) return x; console.error("da-stand corrected", all[i - 1], x, "->", st[0]); return st[0]; });
-  }).join("");
+// Language models sometimes mix up a stand or forget the ad label. For "**Company** … 1-A02 …" the exhibitor list decides:
+// the first stand behind the name must be one of the company's own, and booked placements carry the word for "ad".
+export function proofread(reply, list, lang) {
+  const own = new Map(), label = AD[lang];
+  for (const e of list) {
+    const c = core(e.name || ""); if (!c) continue;
+    const o = own.get(c) || { stands: [], ad: false };
+    o.stands.push(...(String(e.stand || "").match(STAND) || []).map(plain)); o.ad ||= !!e.sponsored; own.set(c, o);
+  }
+  const parts = reply.split(/(\*\*[^*\n]+\*\*)/);
+  for (let i = 1; i < parts.length; i += 2) {
+    const o = own.get(core(parts[i])); if (!o) continue;
+    const line = parts[i + 1].split("\n")[0], bullet = /(^|\n)\s*(?:[-*•]|\d+[.)])\s*$/.test(parts[i - 1]);
+    const wrong = o.stands.length ? (line.match(STAND) || [])[0] : "";
+    if (wrong && !o.stands.includes(plain(wrong))) { console.error("da-stand corrected", parts[i], wrong, "->", o.stands[0]); parts[i + 1] = parts[i + 1].replace(wrong, o.stands[0]); }
+    if (o.ad && label && bullet && !line.toLowerCase().includes(label.toLowerCase())) parts[i] += ` (${label})`;
+  }
+  return parts.join("").replace(/ *\[SPONSORED\]/g, "");
 }
 export function mentioned(reply, list, max = 8) {
   const r = " " + core(reply) + " ", out = [], seen = new Set();

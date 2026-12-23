@@ -38,11 +38,11 @@ test("company cards: whole names only, legal form does not matter, order of the 
   assert.deepEqual(names("Eine Abbildung gibt es bei **Greifwerk Technik** und bei Robonaut Systems."), ["Greifwerk Technik AG", "Robonaut Systems GmbH"]);
   assert.deepEqual(names("ABB steht in Halle 1."), ["ABB"]);
 });
-test("stands: the exhibitor list decides, not the model", () => {
-  const ex = [{ name: "VAF GmbH", stand: "3-D11" }, { name: "Keep Motion", stand: "1-A02" }, { name: "SycoTec GmbH & Co.KG", stand: "3-C42, 5-C37" }];
-  assert.equal(da.checkStands("- **VAF GmbH** – 1-A02 – Prüftechnik\n- **Keep Motion** (Anzeige) – 1‑A02 – Motoren", ex), "- **VAF GmbH** – 3-D11 – Prüftechnik\n- **Keep Motion** (Anzeige) – 1‑A02 – Motoren");
-  const fine = "- **SycoTec** – 5-C37 – neben 1-A02\n- **Unbekannt AG** – 9-Z99\nHalle 1-A02";
-  assert.equal(da.checkStands(fine, ex), fine);
+test("answers are checked against the exhibitor list: stand and ad label", () => {
+  const ex = [{ name: "VAF GmbH", stand: "3-D11" }, { name: "Keep Motion", stand: "1-A02", sponsored: true }, { name: "SycoTec GmbH & Co.KG", stand: "3-C42, 5-C37" }];
+  assert.equal(da.proofread("- **VAF GmbH** – 1-A02 – Prüftechnik\n- **Keep Motion** – 1‑A02 – Motoren", ex, "de"), "- **VAF GmbH** – 3-D11 – Prüftechnik\n- **Keep Motion** (Anzeige) – 1‑A02 – Motoren");
+  const fine = "**Keep Motion** (annuncio) offre motori.\n- **SycoTec** – 5-C37 – vicino a 1-A02\n- **Keep Motion** – 1-A02 – (annuncio) motori\n- **Sconosciuta** – 9-Z99\nPadiglione 1-A02";
+  assert.equal(da.proofread(fine, ex, "it"), fine);
 });
 test("prompt: the fixed part is the same for every question, the changing part comes last", async () => {
   await post(chat, ask("Wer baut Roboter?")); ai.lang = "ar"; ai.topic = "app";
@@ -84,7 +84,7 @@ test("chat: streamed answer ends with the whole text and the cards", async () =>
   const r = await post(chat, ask("Wer baut Roboter?", { stream: 1 }));
   assert.match(r.headers.get("content-type"), /event-stream/);
   const ev = (await r.text()).trim().split("\n\n").map((l) => JSON.parse(l.slice(5))), end = ev.pop();
-  assert.equal(ev.map((e) => e.d).join("").trim(), end.reply); assert.ok(ev.length > 5); assert.ok(end.cards.length > 0);
+  assert.equal(ev.map((e) => e.d).join("").trim().replace(" [SPONSORED]", ""), end.reply.replace(" (Anzeige)", "")); assert.match(end.reply, /Robonaut Systems GmbH\*\* \(Anzeige\)/); assert.ok(ev.length > 5); assert.ok(end.cards.length > 0);
 });
 test("suggested questions and sectors: made once, kept on the CDN; typed text is not accepted", async () => {
   let r = await get(chat, "da-chat?fair=big&lang=de&ask=" + encodeURIComponent("Welche Firmen stellen aus?")), j = await r.json();
