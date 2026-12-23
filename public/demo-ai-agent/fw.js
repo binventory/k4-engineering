@@ -106,6 +106,7 @@
   // ---------- composer: mic while empty, send once there is text ----------
   function composer() {
     const f = $('f'), q = $('q'); if (!f || !q) return;
+    f.parentNode.setAttribute('role', 'region'); f.parentNode.setAttribute('aria-label', t('nav')[0]);
     const upd = () => f.classList.toggle('typed', !!q.value.trim());
     q.addEventListener('input', upd); f.addEventListener('submit', () => setTimeout(upd, 0));
     if (f.querySelector('.mic')) f.classList.add('has-mic');

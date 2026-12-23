@@ -1,49 +1,45 @@
 // Service worker of the visitor assistant demo (scope: /demo-ai-agent/).
-// Caches the app shell and the public fair data so the hall plan and the notebook work offline.
+// Keeps the app and the public fair data on the device, so the hall plan and the notebook work offline.
 // Never touches the admin area, the chat API or any non-GET request.
-const V = "da-v12";
+// Raise the number in V whenever a file of the app changes.
+const V = "da-v13", FIXED = "da-fixed-1"; // FIXED: files that do not change with the app version (fonts, card scanner)
 const SCOPE = "/demo-ai-agent/";
-const SHELL = [SCOPE, SCOPE + "nb.js", SCOPE + "cal.js", SCOPE + "ux.js", SCOPE + "card.js", SCOPE + "rich.js", SCOPE + "fw.js", SCOPE + "fairway.css", SCOPE + "fairway-mark.svg", SCOPE + "logo.png", SCOPE + "icons/icon-192.png", SCOPE + "icons/icon-512.png"];
-const DATA = ["da-meta", "da-list", "da-plan", "da-manifest"];
+const APP = ["fw.js", "rich.js", "card.js", "nb.js", "cal.js", "ux.js", "fairway.css", "fairway-mark.svg"].map((f) => SCOPE + f);
+const FONTS = ["400", "500", "600", "700"].map((w) => `/fonts/inter-latin-${w}-normal.woff2`);
+const DATA = ["da-meta", "da-list", "da-plan", "da-manifest"].map((f) => "/.netlify/functions/" + f);
+const PATIENCE = 4000; // in a crowded hall the phone often has a connection that does not answer: then use the saved copy
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
+  e.waitUntil(Promise.allSettled([
+    caches.open(V).then((c) => c.addAll([SCOPE, ...APP, SCOPE + "icons/icon-192.png"])),
+    caches.open(FIXED).then((c) => c.addAll(FONTS)),
+  ]).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V && k !== FIXED).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
-async function networkFirst(req, fallbackKey) {
-  const c = await caches.open(V);
-  try {
-    const r = await fetch(req);
-    if (r && r.ok) c.put(fallbackKey || req, r.clone()).catch(() => {});
-    return r;
-  } catch (err) {
-    const hit = await c.match(fallbackKey || req, { ignoreSearch: !!fallbackKey });
-    if (hit) return hit;
-    throw err;
-  }
+async function networkFirst(req, key = req) {
+  const c = await caches.open(V), hit = await c.match(key);
+  const net = fetch(req).then((r) => { if (r && r.ok) c.put(key, r.clone()).catch(() => {}); return r; });
+  if (!hit) return net;
+  return Promise.race([net.then((r) => (r.ok ? r : hit)), new Promise((res) => setTimeout(() => res(hit), PATIENCE))]).catch(() => hit);
+}
+async function cacheFirst(req, name) {
+  const c = await caches.open(name), hit = await c.match(req);
+  if (hit) return hit;
+  const r = await fetch(req);
+  if (r && r.ok) c.put(req, r.clone()).catch(() => {});
+  return r;
 }
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
-  const u = new URL(req.url);
-  if (u.origin !== self.location.origin) return;
-  const p = u.pathname;
-  if (p.startsWith(SCOPE + "admin")) return;                       // admin: always straight to the network
-  if (p.includes("/.netlify/functions/")) {
-    if (DATA.some((n) => p.endsWith("/" + n))) e.respondWith(networkFirst(req));
-    return;                                                          // da-chat, da-admin, ...: network only
-  }
-  if (req.mode === "navigate" && (p === SCOPE || p === SCOPE + "index.html")) {
-    e.respondWith(networkFirst(req, SCOPE));                         // one cached shell for every ?fair=
-    return;
-  }
-  if (p.startsWith(SCOPE + "ocr/")) { e.respondWith(caches.match(req).then((h) => h || fetch(req).then((r) => { if (r && r.ok) { const cp = r.clone(); caches.open(V).then((c) => c.put(req, cp)).catch(() => {}); } return r; }))); return; } // card scanner files: cache after first use
-  if (["nb.js", "cal.js", "ux.js", "card.js", "rich.js", "fw.js", "fairway.css", "fairway-mark.svg"].some((f) => p === SCOPE + f)) { e.respondWith(networkFirst(req)); return; }
-  if (p.startsWith(SCOPE + "icons/")) {
-    e.respondWith(caches.match(req).then((h) => h || fetch(req)));
-  }
+  const u = new URL(req.url), p = u.pathname;
+  if (u.origin !== self.location.origin || p.startsWith(SCOPE + "admin")) return;                   // admin: always straight to the network
+  if (DATA.includes(p) || APP.includes(p)) e.respondWith(networkFirst(req));
+  else if (req.mode === "navigate" && (p === SCOPE || p === SCOPE + "index.html")) e.respondWith(networkFirst(req, SCOPE)); // one saved page for every ?fair=
+  else if (p.startsWith(SCOPE + "ocr/") || p.startsWith("/fonts/")) e.respondWith(cacheFirst(req, FIXED));
+  else if (p.startsWith(SCOPE + "icons/") || p.startsWith(SCOPE + "logos/")) e.respondWith(cacheFirst(req, V));
 });

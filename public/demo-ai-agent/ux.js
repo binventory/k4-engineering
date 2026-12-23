@@ -1,5 +1,6 @@
 /* Visitor assistant demo – UX layer: intro slides, sponsor carousel (weighted by paid time),
-   sector browser, voice input and event buttons in answers. No data leaves the device. */
+   sector browser, voice input and event buttons in answers.
+   Voice input uses the speech recognition of the browser (some browsers send the recording to their maker); we only get the text. */
 (function () {
   'use strict';
   const S = {
@@ -98,9 +99,9 @@
     if (seen && !force) return;
     let d = $('intro');
     if (!d) {
-      d = document.createElement('dialog'); d.id = 'intro';
+      d = document.createElement('dialog'); d.id = 'intro'; d.setAttribute('aria-label', t('help'));
       const n = (C.meta() && C.meta().name) || '';
-      d.innerHTML = '<div class="ixs">' + t('slides').map((s, i) => '<section class="ix" aria-label="' + (i + 1) + '"><div class="ixi">' + I(SLIDE_IC[i] || 'spark', s[0]) + '</div><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2].replace('{n}', n)) + '</p></section>').join('') + '</div>' +
+      d.innerHTML = '<div class="ixs" tabindex="0">' + t('slides').map((s, i) => '<section class="ix" aria-label="' + (i + 1) + '"><div class="ixi">' + I(SLIDE_IC[i] || 'spark', s[0]) + '</div><h2>' + esc(s[1]) + '</h2><p>' + esc(s[2].replace('{n}', n)) + '</p></section>').join('') + '</div>' +
         '<div class="ixf"><button type="button" class="ixskip">' + esc(t('skip')) + '</button><span class="ixd">' + t('slides').map(() => '<i></i>').join('') + '</span><button type="button" class="ixnext">' + esc(t('next')) + '</button></div>';
       document.body.appendChild(d);
       const box = d.querySelector('.ixs'), dots = [...d.querySelectorAll('.ixd i')], nx = d.querySelector('.ixnext'), last = dots.length - 1;
@@ -134,12 +135,12 @@
     const card = (it) => {
       if (it.k === 'ad') {
         const a = it.a, u = C.safeUrl(a.url), img = logoUrl(a.logo || a.image);
-        return '<div class="sp">' + head + '<div class="spr">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=\'<span class=spic>' + I('mega', '📣').replace(/"/g, '&quot;') + '</span>\'">' : '<span class="spic">' + I('mega', '📣') + '</span>') +
+        return '<div class="sp">' + head + '<div class="spr">' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">' : '<span class="spic">' + I('mega', '📣') + '</span>') +
           '<div class="spb"><b class="spd">' + esc(a.text || '') + '</b>' + (u && a.cta ? '<small>' + esc(a.cta) + '</small>' : '') + '</div><span class="spacts">' + ext(u, 'noopener sponsored') + '</span></div></div>';
       }
       const f = it.f, u = C.safeUrl(f.website), h = C.hallsIn(f.stand)[0], ini = esc(String(f.name || '?').trim().slice(0, 1).toUpperCase());
       const tr = Number(f.tier) || 1, tn = tr >= 5 ? ['t5', 'Premium'] : tr >= 3 ? ['t3', 'Gold'] : tr >= 2 ? ['t2', 'Silver'] : null;
-      return '<div class="sp">' + head + '<div class="spr">' + (logoUrl(f.logo) ? '<img src="' + esc(logoUrl(f.logo)) + '" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=\'<span class=spic>' + ini + '</span>\'">' : '<span class="spic">' + ini + '</span>') +
+      return '<div class="sp">' + head + '<div class="spr">' + (logoUrl(f.logo) ? '<img src="' + esc(logoUrl(f.logo)) + '" alt="" loading="lazy" decoding="async" data-i="' + ini + '">' : '<span class="spic">' + ini + '</span>') +
         '<div class="spb"><b>' + esc(f.name) + (tn ? ' <span class="sptier ' + tn[0] + '">' + tn[1] + '</span>' : '') + '</b>' + (f.stand ? '<small>' + esc(C.T.stand + ' ' + f.stand) + '</small>' : '') +
         (f.description ? '<small class="spd">' + esc(f.description) + '</small>' : '') + '</div><span class="spacts">' + ext(u, 'noopener sponsored') +
         (window.NB ? '<button type="button" class="spsv" data-s="' + esc(f.name) + '" aria-label="' + esc((window.FW && FW.t('save')) || '☆') + '" title="' + esc((window.FW && FW.t('save')) || '☆') + '">' + I('bookmark', '☆') + '</button>' : '') +
@@ -147,6 +148,8 @@
     };
     box.innerHTML = '<div class="spv"><div class="spt">' + list.map(card).join('') + '</div></div>' + (list.length > 1 ? '<div class="spf"><span class="spdots">' + list.map(() => '<i></i>').join('') + '</span><span class="spbar"><i></i></span></div>' : '');
     box.hidden = false;
+    // logo not available: initial of the company, or the ad symbol
+    box.querySelectorAll('img').forEach((im) => { im.onerror = () => { const x = document.createElement('span'); x.className = 'spic'; if (im.dataset.i) x.textContent = im.dataset.i; else x.innerHTML = I('mega', '📣'); im.replaceWith(x); }; });
     const track = box.querySelector('.spt'), dots = [...box.querySelectorAll('.spdots i')], bar = box.querySelector('.spbar i');
     box.querySelectorAll('button[data-h]').forEach((b) => { b.onclick = () => C.showMap([b.dataset.h]); });
     box.querySelectorAll('button[data-s]').forEach((b) => { b.onclick = () => { const f = (m.featured || []).find((x) => x.name === b.dataset.s); if (f && window.NB) { NB.addCompany(f); b.innerHTML = I('bookmarked', '✓'); b.setAttribute('aria-label', (window.FW && FW.t('saved')) || '✓'); b.disabled = true; } }; });

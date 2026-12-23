@@ -6,7 +6,8 @@ h1{font-size:1.3rem}h2{font-size:1.05rem;margin:0 0 8px}section{background:#fff;
 label{display:block;margin:8px 0 3px;font-size:.85rem;color:#566}input,select,textarea{font:inherit;width:100%;padding:7px;border:1px solid #cbd3dc;border-radius:7px;box-sizing:border-box}
 textarea{min-height:90px}button{font:inherit;padding:8px 16px;border:0;border-radius:8px;background:#0b5fa5;color:#fff;cursor:pointer;margin-top:10px}button.d{background:#b3261e}button.l{background:none;color:#0b5fa5;padding:0;margin:0}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.ok{background:#e6f4ea;border:1px solid #b9dfc4;padding:8px 12px;border-radius:8px}.er{background:#fdecea;border:1px solid #f3b8b3;padding:8px 12px;border-radius:8px}
-table{width:100%;border-collapse:collapse}td,th{padding:5px;border-bottom:1px solid #e3e8ee;text-align:left;font-size:.88rem}small{color:#667}fieldset{border:1px solid #e3e8ee;border-radius:8px;margin:10px 0}.hide{display:none}</style></head>
+table{width:100%;border-collapse:collapse}td,th{padding:5px;border-bottom:1px solid #e3e8ee;text-align:left;font-size:.88rem}small{color:#667}fieldset{border:1px solid #e3e8ee;border-radius:8px;margin:10px 0}.hide{display:none}
+@media(max-width:640px){input,select,textarea{font-size:16px}#fl{display:block;overflow-x:auto;white-space:nowrap}}</style></head>
 <body>
 <div id="login"><h1>Fair-Agent · admin</h1><p><input type="password" id="pw" placeholder="Admin password" autocomplete="current-password" style="max-width:320px"></p><button id="go">Login</button></div>
 <div id="app" class="hide"><h1>Fair-Agent admin <small><button class="l" id="out">logout</button></small></h1><div id="msg"></div>
@@ -45,7 +46,7 @@ async function refresh(){
 $('newf').onclick=()=>editFair('');
 
 let LAY=null;
-const ICONS=['wc','food','coffee','bar','info','doctor','cloak','charge','poster','conf','lost'], EMO={wc:'🚻',food:'🍴',coffee:'☕',bar:'🍺',info:'ℹ️',doctor:'✚',cloak:'🧥',charge:'🔌',poster:'🖼️',conf:'🧲',lost:'🔎'};
+const ICONS=['wc','food','coffee','bar','info','doctor','cloak','charge','poster','conf','lost'], EMO={wc:'🚻',food:'🍴',coffee:'☕',bar:'🥤',info:'ℹ️',doctor:'✚',cloak:'🧥',charge:'🔌',poster:'🖼️',conf:'🎤',lost:'🔎'};
 const NS='http://www.w3.org/2000/svg';
 function el(n,a,t){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e;}
 function drawPlan(box,L){
@@ -95,7 +96,7 @@ async function editFair(slug){
   const nb=x=>String(x||'').replace(/\|/g,'/');
   const prog=((f.program&&f.program.events)||[]).map(e=>[e.date,e.start+(e.end?'-'+e.end:''),nb(e.title),nb(e.room),(e.speakers||[]).map(s=>[s.name,s.role||'',s.company||''].join(', ').replace(/(, )+$/,'')).join('; '),e.type||'talk',nb(e.desc)].join(' | ')).join('\n');
   $('editor').classList.remove('hide'); $('editor').innerHTML='<h2>'+(isNew?'New fair':'Edit '+esc(slug))+'</h2><div class="row">'+
-   '<div><label>Slug (URL: ?fair=slug)</label><input id="e_slug" value="'+esc(slug)+'" '+(isNew?'':'readonly')+' placeholder="coiltech"></div><div><label>Fair name</label><input id="e_name" value="'+esc(f.name)+'"></div><div><label>Dates</label><input id="e_dates" value="'+esc(f.dates)+'"></div><div><label>Venue</label><input id="e_venue" value="'+esc(f.venue)+'"></div><div><label>Accent colour</label><input id="e_accent" value="'+esc(f.accent||'#0b5fa5')+'"></div><div><label>Organiser contact (shown when the bot does not know)</label><input id="e_contact" value="'+esc(f.organiser_contact)+'"></div><div><label>AI provider for this fair</label><select id="e_prov">'+provs+'</select></div></div>'+
+   '<div><label>Slug (URL: ?fair=slug)</label><input id="e_slug" value="'+esc(slug)+'" '+(isNew?'':'readonly')+' placeholder="coiltech"></div><div><label>Fair name</label><input id="e_name" value="'+esc(f.name)+'"></div><div><label>Dates</label><input id="e_dates" value="'+esc(f.dates)+'"></div><div><label>Venue</label><input id="e_venue" value="'+esc(f.venue)+'"></div><div><label>Accent colour (#rrggbb, empty = Fairway green)</label><input id="e_accent" value="'+esc(f.accent==='#0b5fa5'?'':f.accent)+'" placeholder="#176a53"></div><div><label>Organiser contact (shown when the bot does not know)</label><input id="e_contact" value="'+esc(f.organiser_contact)+'"></div><div><label>AI provider for this fair</label><select id="e_prov">'+provs+'</select></div></div>'+
    '<label>Welcome message</label><textarea id="e_welcome">'+esc(f.welcome)+'</textarea><label>Suggested questions (one per line, 4 shown)</label><textarea id="e_q">'+esc((f.questions||[]).join('\n'))+'</textarea>'+
    '<label>Banner ads (one per line: text | https://link | button text | https://image-url optional | seconds on screen optional). They rotate in the sponsor carousel together with the sponsored exhibitors and are labelled "Anzeige". Seconds = paid display time per turn (e.g. Basic 8, Gold 20).</label><textarea id="e_ads">'+esc(ads)+'</textarea>'+
    '<label>Base display time in seconds (banner ads without own seconds; sponsored exhibitors get base × package factor, set under "Sponsors")</label><input id="e_adiv" type="number" min="8" max="600" value="'+(f.ad_interval||30)+'" style="max-width:140px">'+
@@ -141,7 +142,7 @@ function parseCsv(text){
   if(f!==''||cur.length){cur.push(f);rows.push(cur);} if(!rows.length)return[];
   const al={firma:'name',company:'name',halle:'stand',hall:'stand',hall_stand:'stand',land:'country',bereich:'sector',category:'sector',beschreibung:'description',produkte:'products',url:'website',web:'website',anzeige:'sponsored',ad:'sponsored'};
   const h=rows[0].map(x=>{x=x.trim().toLowerCase();return al[x]||x;}); const out=[];
-  for(const r of rows.slice(1)){if(!r.some(v=>v.trim()))continue;const o={};h.forEach((k,i)=>{if(k&&r[i]!==undefined)o[k]=r[i].trim();});if(!o.name)continue;o.sponsored=['1','yes','ja','true','x'].includes((o.sponsored||'').toLowerCase());out.push(o);}
+  for(const r of rows.slice(1)){if(!r.some(v=>v.trim()))continue;const o={};h.forEach((k,i)=>{if(k&&r[i]!==undefined)o[k]=r[i].trim();});if(!o.name)continue;if('sponsored' in o)o.sponsored=['1','yes','ja','true','x'].includes(o.sponsored.toLowerCase());out.push(o);}
   return out;
 }
 if(TOKEN) start().catch(()=>logout());

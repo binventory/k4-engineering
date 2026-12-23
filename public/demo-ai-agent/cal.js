@@ -128,7 +128,7 @@
     css();
     const tools = document.querySelector('.tools'), btn = document.createElement('button'); btn.type = 'button'; btn.id = 'calbtn'; btn.title = t('prog'); btn.innerHTML = '📅<span class="nblab"> ' + esc(t('prog')) + '</span>';
     tools.insertBefore(btn, $('nbbtn') || tools.firstChild);
-    const dlg = document.createElement('dialog'); dlg.id = 'cal'; dlg.innerHTML = '<div class="dh"><b>' + esc(t('prog')) + '</b><button type="button" id="calc">' + esc(DA.T.close) + '</button></div><div id="calbox"></div>'; document.body.appendChild(dlg);
+    const dlg = document.createElement('dialog'); dlg.id = 'cal'; dlg.setAttribute('aria-label', t('prog')); dlg.innerHTML = '<div class="dh"><b>' + esc(t('prog')) + '</b><button type="button" id="calc">' + esc(DA.T.close) + '</button></div><div id="calbox"></div>'; document.body.appendChild(dlg);
     btn.onclick = open; $('calc').onclick = () => dlg.close(); dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     $('calbox').addEventListener('click', onClick);
     dlg.addEventListener('keydown', (e) => { if (VIEW === 'list' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); goDay(CUR + ((e.key === 'ArrowRight') !== rtl() ? 1 : -1), true); } });
