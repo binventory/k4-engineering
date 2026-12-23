@@ -38,6 +38,12 @@ test("company cards: whole names only, legal form does not matter, order of the 
   assert.deepEqual(names("Eine Abbildung gibt es bei **Greifwerk Technik** und bei Robonaut Systems."), ["Greifwerk Technik AG", "Robonaut Systems GmbH"]);
   assert.deepEqual(names("ABB steht in Halle 1."), ["ABB"]);
 });
+test("stands: the exhibitor list decides, not the model", () => {
+  const ex = [{ name: "VAF GmbH", stand: "3-D11" }, { name: "Keep Motion", stand: "1-A02" }, { name: "SycoTec GmbH & Co.KG", stand: "3-C42, 5-C37" }];
+  assert.equal(da.checkStands("- **VAF GmbH** – 1-A02 – Prüftechnik\n- **Keep Motion** (Anzeige) – 1‑A02 – Motoren", ex), "- **VAF GmbH** – 3-D11 – Prüftechnik\n- **Keep Motion** (Anzeige) – 1‑A02 – Motoren");
+  const fine = "- **SycoTec** – 5-C37 – neben 1-A02\n- **Unbekannt AG** – 9-Z99\nHalle 1-A02";
+  assert.equal(da.checkStands(fine, ex), fine);
+});
 test("prompt: the fixed part is the same for every question, the changing part comes last", async () => {
   await post(chat, ask("Wer baut Roboter?")); ai.lang = "ar"; ai.topic = "app";
   await post(chat, ask("كيف يعمل التطبيق؟", { lang: "ar" }));
@@ -79,6 +85,18 @@ test("chat: streamed answer ends with the whole text and the cards", async () =>
   assert.match(r.headers.get("content-type"), /event-stream/);
   const ev = (await r.text()).trim().split("\n\n").map((l) => JSON.parse(l.slice(5))), end = ev.pop();
   assert.equal(ev.map((e) => e.d).join("").trim(), end.reply); assert.ok(ev.length > 5); assert.ok(end.cards.length > 0);
+});
+test("suggested questions and sectors: made once, kept on the CDN; typed text is not accepted", async () => {
+  let r = await get(chat, "da-chat?fair=big&lang=de&ask=" + encodeURIComponent("Welche Firmen stellen aus?")), j = await r.json();
+  assert.equal(r.status, 200); assert.ok(j.reply); assert.match(r.headers.get("netlify-cdn-cache-control"), /max-age=86400/); assert.equal(r.headers.get("netlify-vary"), "query=fair|lang|ask|sector");
+  const n = groq().length;
+  assert.equal((await get(chat, "da-chat?fair=big&lang=de&ask=Etwas%20anderes")).status, 404); assert.equal((await get(chat, "da-chat?fair=big&lang=de&sector=x")).status, 404); assert.equal(groq().length, n);
+  r = await get(chat, "da-chat?fair=big&lang=it&sector=" + encodeURIComponent("Automation & Robotik / Automation & robotics")); j = await r.json();
+  assert.equal(j.lang, "it"); assert.equal(j.cards[0].name, "Robonaut Systems GmbH"); assert.equal(groq().length, n + 1, "no understanding step needed");
+  assert.match(groq().at(-1).body.messages.at(-1).content, /in Italian.*\(annuncio\)/s);
+  assert.ok(!Object.keys(db.rl).some((k) => k.startsWith("stat:"))); await get(chat, "da-chat?fair=big&n=1"); assert.ok(Object.keys(db.rl).some((k) => k.startsWith("stat:big:")));
+  ai.busy = { "openai/gpt-oss-120b": 900, "openai/gpt-oss-20b": 900 };
+  r = await get(chat, "da-chat?fair=big&lang=de&ask=" + encodeURIComponent("Welche Firmen stellen aus?")); assert.equal(r.status, 503); assert.equal(r.headers.get("netlify-cdn-cache-control"), null);
 });
 test("chat: limits and bad input", async () => {
   assert.equal((await post(chat, { fair: "big", messages: [] })).status, 400);

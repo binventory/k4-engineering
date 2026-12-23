@@ -188,7 +188,7 @@
     if (!list.length) { box.hidden = true; return; }
     const label = (s) => { const p = s.split('/').map((x) => x.trim()); return (L === 'de' ? p[0] : (p[1] || p[0])); };
     box.innerHTML = '<span class="secl">' + I('grid', '🔎') + esc(t('sectors')) + '</span><div class="secs">' + list.map((s) => '<button type="button" data-s="' + esc(label(s.name)) + '">' + esc(label(s.name)) + ' <small>' + s.n + '</small></button>').join('') + '</div>';
-    box.querySelectorAll('button').forEach((b) => { b.onclick = () => C.ask(t('secq').replace('{s}', b.dataset.s)); });
+    box.querySelectorAll('button').forEach((b, i) => { b.onclick = () => C.ask(t('secq').replace('{s}', b.dataset.s), { sector: list[i].name }); });
   }
 
   // ---------- voice input ----------

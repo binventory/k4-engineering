@@ -38,7 +38,8 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const u = new URL(req.url), p = u.pathname;
   if (u.origin !== self.location.origin || p.startsWith(SCOPE + "admin")) return;                   // admin: always straight to the network
-  if (DATA.includes(p) || APP.includes(p)) e.respondWith(networkFirst(req));
+  const ready = p === "/.netlify/functions/da-chat" && /[?&](ask|sector)=/.test(u.search);          // answers to suggested questions
+  if (ready || DATA.includes(p) || APP.includes(p)) e.respondWith(networkFirst(req));
   else if (req.mode === "navigate" && (p === SCOPE || p === SCOPE + "index.html")) e.respondWith(networkFirst(req, SCOPE)); // one saved page for every ?fair=
   else if (p.startsWith(SCOPE + "ocr/") || p.startsWith("/fonts/")) e.respondWith(cacheFirst(req, FIXED));
   else if (p.startsWith(SCOPE + "icons/") || p.startsWith(SCOPE + "logos/")) e.respondWith(cacheFirst(req, V));

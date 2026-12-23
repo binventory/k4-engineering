@@ -123,19 +123,22 @@ async function readAnswer(r,alive,onText){ const rd=r.body.getReader(), dec=new 
   for(;;){ const {done,value}=await rd.read(); if(done) break; alive(); buf+=dec.decode(value,{stream:true}); const parts=buf.split('\n\n'); buf=parts.pop();
     for(const p of parts){ if(!p.startsWith('data:')) continue; const m=JSON.parse(p.slice(5)); if(m.d){ txt+=m.d; onText(txt); } else end=m; } }
   return end||{error:'upstream'}; }
-async function ask(text){
+// ready: {ask:<suggested question>} or {sector:<name>} = question with a ready-made answer on the server
+async function ask(text,ready){
   text=String(text||'').trim(); if(busy||!text) return; busy=true; $('b').disabled=true; $('chips').style.display='none'; $('secbox').hidden=true; FW.chatting(); follow=true;
   const ur=add('user',text).parentNode; hist.push({role:'user',content:text});
-  if(!await answer(ur,true)){ hist.pop(); if(!$('q').value){ $('q').value=text; $('q').dispatchEvent(new Event('input')); } }   // the question is back in the field for another try
+  if(!await answer(ur,true,ready)){ hist.pop(); if(!$('q').value){ $('q').value=text; $('q').dispatchEvent(new Event('input')); } }   // the question is back in the field for another try
   busy=false; $('b').disabled=false; $('chips').style.display=''; if(matchMedia('(hover:hover)').matches) $('q').focus({preventScroll:true});
 }
-async function answer(ur,mayWait){
+async function answer(ur,mayWait,ready){
   const w=document.createElement('div'); w.className='row a'; w.innerHTML='<div class="m a typing" role="status"><div class="tyl"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span>'+esc(TH[L]||TH.en)+'</span></div><div class="skel" aria-hidden="true"><div class="skh"><i></i><span><i></i><i></i></span></div><i></i><i></i></div></div>'; chat.appendChild(w); w.scrollIntoView({block:'end'});
   let row=null, raf=0, txt='', j={}, timer=0; const ctl=new AbortController(), alive=()=>{ clearTimeout(timer); timer=setTimeout(()=>ctl.abort(),35000); }; alive();
   const show=()=>{ raf=0; if(!row){ w.remove(); chat.setAttribute('aria-busy','true'); row=document.createElement('div'); row.className='row a'; row.innerHTML='<div class="m a"></div>'; chat.appendChild(row); } row.firstChild.innerHTML=RICH.md(tidy(txt)); keep(ur); };
   try{
-    const r=await fetch(API+'da-chat',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({fair:FAIR,lang:L,stream:window.RICH?1:0,messages:hist.slice(-6)})});
+    const quick=ready?await fetch(API+'da-chat?'+new URLSearchParams({fair:FAIR,lang:L,...ready}),{signal:ctl.signal}).catch(()=>null):null;
+    const r=quick&&quick.ok?quick:await fetch(API+'da-chat',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({fair:FAIR,lang:L,stream:window.RICH?1:0,messages:hist.slice(-6)})});
     j=r.ok&&/event-stream/.test(r.headers.get('content-type')||'')?await readAnswer(r,alive,t=>{ txt=t; if(!raf) raf=requestAnimationFrame(show); }):await r.json().catch(()=>({}));
+    if(r===quick&&j.reply) fetch(API+'da-chat?fair='+encodeURIComponent(FAIR)+'&n=1').catch(()=>{});   // counts the question and wakes the function up for the next one
   }catch(e){ j={error:(e&&e.name==='TypeError')||navigator.onLine===false?'offline':'upstream'}; }
   clearTimeout(timer); cancelAnimationFrame(raf); w.remove(); chat.removeAttribute('aria-busy');
   if(j.reply){ hist.push({role:'assistant',content:j.reply}); const d=add('assistant',j.reply,'',row); if(window.NB) NB.actions(d,j.reply,hist[hist.length-2].content); if(window.UX) UX.eventChips(d,j.reply); if(window.RICH) RICH.cards(d,j.cards,{L,T,meta:()=>META,hallsIn,safeUrl,showMap}); FW.speak(d,j.reply); keep(ur,true); return true; }
@@ -215,16 +218,16 @@ fetch(API+'da-meta?fair='+encodeURIComponent(FAIR)+'&lang='+L).then(r=>r.ok?r.js
   if(window.CAL&&m.program) CAL.init({FAIR,L,T,esc,meta:()=>META,showMap,ask:q=>ask(q)});
   if(window.UX){ UX.spots($('spots'),m); UX.sectors($('secbox'),m); if($('secbox').querySelector('button')) $('secbox').hidden=false; }
   if(window.RICH) RICH.hero($('hero'),m,L,((L==='de'||m.lang===L)&&m.welcome)?m.welcome:T.welcome(m.name)); else add('assistant',(L==='de'&&m.welcome)?m.welcome:T.welcome(m.name));
-  const qs=(L==='de'||m.lang===L)&&(m.questions||[]).length?m.questions.slice(0,4):T.q;
+  const own=(L==='de'||m.lang===L)&&(m.questions||[]).length>0, qs=own?m.questions.slice(0,4):T.q;
   $('chips').innerHTML='<p class="lbl">'+esc(FW.t('tryAsk'))+'</p>'+qs.map(q=>'<button type="button">'+esc(q)+'</button>').join('');
-  $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent));
+  $('chips').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>ask(qs[i],own?{ask:qs[i]}:null));
   navReady();
   if(window.UX) setTimeout(()=>UX.intro(false),400);
   setTimeout(()=>fetch(API+'da-chat?fair='+encodeURIComponent(FAIR)).catch(()=>{}),700);   // wakes the chat function up, so the first answer does not wait for it
 }).catch(()=>{ add('assistant',T.err,'err'); navReady(); });
 // ---- visitor notebook + installable app (PWA) ----
 if(window.NB) NB.init({FAIR,L,T,esc,safeUrl,meta:()=>META,showMap});
-if(window.UX) UX.init({FAIR,L,T,esc,safeUrl,hallsIn,meta:()=>META,showMap,ask:q=>ask(q)});
+if(window.UX) UX.init({FAIR,L,T,esc,safeUrl,hallsIn,meta:()=>META,showMap,ask});
 if('serviceWorker' in navigator) addEventListener('load',()=>{ const sw=navigator.serviceWorker, first=!sw.controller;
   sw.register('/demo-ai-agent/sw.js',{scope:'/demo-ai-agent/'}).catch(()=>{});
   // first visit: load the fair once more through the new service worker, so plan and notebook work offline from now on
