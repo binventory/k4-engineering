@@ -58,7 +58,8 @@ async function ready(req, ctx, slug, p) {
     : ((ui === "de" ? fair.questions : (await getSetting(`i18n:${slug}:${ui}`, null))?.q) || []).includes(ask);
   if (!known) return json({ error: "unknown_question" }, 404);
   if (!(await count(req, ctx, s))[0]) return json({ error: "rate" }, 429);
-  const conf = await llmConf(fair, s, secrets), talk = [{ role: "user", content: sector ? `Which exhibitors are in the sector "${sector}"? Show the most interesting ones with their stands.` : ask }];
+  const conf = await llmConf(fair, s, secrets), name = sector && (sector.split("/")[1] || sector).trim();
+  const talk = [{ role: "user", content: sector ? `Which exhibitors are in the sector "${name}"? Name the six most interesting ones, each with its stand and one short reason.` : ask }];
   const q = sector ? { topic: "exhibitors", terms: [], sectors: [sector] } : await understand(conf, talk, ui, fair.exhibitors || []);
   const { msgs, result } = prompt(fair, talk, { ...q, lang: ui }, ui);
   return cdn(json(result(await llmChat(conf, msgs, ANSWER))), slug, { fresh: 86400, vary: "fair|lang|ask|sector" });

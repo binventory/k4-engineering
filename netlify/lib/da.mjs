@@ -161,7 +161,7 @@ async function llmFetch(conf, messages, { temp = 0, max = 700, jsonMode = false,
   throw new Error("api:" + r.status);
 }
 // Main model first; the spare model answers when the main one is at its limit or fails.
-// Both busy for a few seconds only: wait once instead of sending the visitor away.
+// Both busy for a few seconds only: wait once (the page shows "searching") instead of sending the visitor away.
 async function withSpare(conf, run) {
   let best = null, last;
   for (const model of new Set([conf.model, conf.spare].filter(Boolean))) {
@@ -172,7 +172,7 @@ async function withSpare(conf, run) {
     }
   }
   if (!best) throw last;
-  if (!best.wait || best.wait > 4) throw busy(best.wait);
+  if (!best.wait || best.wait > 8) throw busy(best.wait);
   await sleep(best.wait * 1000 + 100);
   return run({ ...conf, model: best.model });
 }
