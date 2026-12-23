@@ -19,11 +19,12 @@ function problem(e, slug) {
   if (m === "busy") return [{ error: "busy", retry: e.wait > 45 ? 0 : Math.max(3, Math.ceil(e.wait || 20)) }, 503];
   return [{ error: "upstream" }, 502];
 }
-// one request of this visitor and one of the day; returns [allowed, first request of the day]
+// one more request of this visitor and of the day: still allowed? The first request of a day also removes old counters.
 async function count(req, ctx, settings) {
   const now = new Date().toISOString();
   const [s, ip, day] = await Promise.all([settings, bump(`ip:${ipHash(clientIp(req, ctx))}:${now.slice(0, 13)}`, 3600), bump(`day:${now.slice(0, 10)}`, 86400)]);
-  return [ip <= s.rate_per_hour && day <= s.daily_cap, day === 1];
+  if (day === 1 && ctx?.deploy?.context === "production") await later(ctx, sweep());
+  return ip <= s.rate_per_hour && day <= s.daily_cap;
 }
 const stat = (slug) => bump(`stat:${slug}:${new Date().toISOString().slice(0, 10)}`, 31536000);
 
@@ -57,7 +58,7 @@ async function ready(req, ctx, slug, p) {
   const known = sector ? sectorList(fair.exhibitors || []).some(([n]) => n === sector)
     : ((ui === "de" ? fair.questions : (await getSetting(`i18n:${slug}:${ui}`, null))?.q) || []).includes(ask);
   if (!known) return json({ error: "unknown_question" }, 404);
-  if (!(await count(req, ctx, s))[0]) return json({ error: "rate" }, 429);
+  if (!(await count(req, ctx, s))) return json({ error: "rate" }, 429);
   const conf = await llmConf(fair, s, secrets), name = sector && (sector.split("/")[1] || sector).trim();
   const talk = [{ role: "user", content: sector ? `Which exhibitors are in the sector "${name}"? Name the six most interesting ones, each with its stand and one short reason.` : ask }];
   const q = sector ? { topic: "exhibitors", terms: [], sectors: [sector] } : await understand(conf, talk, ui, fair.exhibitors || []);
@@ -72,7 +73,7 @@ export default async (req, ctx) => {
     try {
       if (p.has("ask") || p.has("sector")) return await ready(req, ctx, slug, p);
       const [fair] = await load(slug);
-      if (fair && p.get("n") === "1" && (await count(req, ctx, settingsFast()))[0]) await stat(slug);
+      if (fair && p.get("n") === "1" && (await count(req, ctx, settingsFast()))) await stat(slug);
     } catch (e) { if (p.has("ask") || p.has("sector")) return json(...problem(e, slug)); }
     return new Response(null, { status: 204, headers: { "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
   }
@@ -84,10 +85,10 @@ export default async (req, ctx) => {
 
   try {
     // one round trip to the database instead of seven
-    const [[fair, s, secrets], [allowed, firstToday]] = await Promise.all([load(slug), count(req, ctx, settingsFast())]);
+    const [[fair, s, secrets], allowed] = await Promise.all([load(slug), count(req, ctx, settingsFast())]);
     if (!fair) return json({ error: "unknown_fair" }, 404);
     if (!allowed) return json({ error: "rate" }, 429);
-    await later(ctx, Promise.all([stat(slug), firstToday && ctx?.deploy?.context === "production" ? sweep() : null]));
+    await later(ctx, stat(slug));
 
     const ui = uiLang(inp.lang), talk = history(sent, s.max_chars), conf = await llmConf(fair, s, secrets);
     const { msgs, result } = prompt(fair, talk, await understand(conf, talk, ui, fair.exhibitors || []), ui);

@@ -111,7 +111,7 @@ test("chat: limits and bad input", async () => {
 test("old rate-limit counters are removed once a day, in production only", async () => {
   await post(chat, ask("x")); assert.ok(!calls.some((c) => c.method === "DELETE"));
   reset(); da.forget(); db.fairs.big = bigFair();
-  await post(chat, ask("x"), {}, { ...IP, deploy: { context: "production" } });
+  await chat(new Request(BASE + "da-chat?fair=big&n=1"), { ...IP, deploy: { context: "production" } });
   await post(chat, ask("y"), {}, { ...IP, deploy: { context: "production" } });
   const del = calls.filter((c) => c.method === "DELETE");
   assert.equal(del.length, 1); assert.match(decodeURIComponent(del[0].path), /da_rl\?k=not\.like\.stat:\*&ts=lt\.20/);

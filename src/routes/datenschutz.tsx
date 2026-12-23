@@ -220,10 +220,11 @@ function DatenschutzPage() {
         </p>
         <p>
           <strong>Schutz vor Missbrauch:</strong> Damit die Demo nicht überlastet wird, zählen wir
-          Anfragen je Gerät und Stunde. Dafür speichern wir statt der IP-Adresse einen täglich
-          wechselnden Prüfwert (HMAC) in unserer Datenbank bei Supabase (Rechenzentrum Frankfurt am
-          Main). Diese Zähler werden nach zwei Tagen beim nächsten Aufruf der Demo gelöscht. Außerdem
-          zählen wir ohne Personenbezug, wie viele Fragen pro Messe und Tag gestellt werden.
+          Anfragen je IP-Adresse und Stunde. Die IP-Adresse selbst speichern wir dabei nicht, sondern
+          nur einen täglich wechselnden Prüfwert (HMAC) in unserer Datenbank bei Supabase
+          (Rechenzentrum Frankfurt am Main). Zähler, die älter als zwei Tage sind, werden bei der
+          nächsten Nutzung der Demo automatisch gelöscht. Außerdem zählen wir ohne Personenbezug, wie
+          viele Fragen pro Messe und Tag gestellt werden.
         </p>
         <p>
           Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, die Demo
