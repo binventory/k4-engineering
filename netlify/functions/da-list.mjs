@@ -1,4 +1,4 @@
-import { getFair, json, slugOk } from "../lib/da.mjs";
+import { cdn, fairFast, json, slugOk } from "../lib/da.mjs";
 
 // Compact exhibitor directory for the visitor app (company picker in the notebook, offline use).
 // Only public exhibitor data; no profile text, no contact persons.
@@ -6,7 +6,7 @@ export default async (req) => {
   const slug = new URL(req.url).searchParams.get("fair") || "";
   if (!slugOk(slug)) return json({ error: "unknown_fair" }, 404);
   let fair;
-  try { fair = await getFair(slug); } catch { return json({ error: "upstream" }, 502); }
+  try { fair = await fairFast(slug); } catch { return json({ error: "upstream" }, 502); }
   if (!fair) return json({ error: "unknown_fair" }, 404);
   const cut = (v, n) => String(v || "").trim().slice(0, n);
   const list = (fair.exhibitors || []).map((e) => {
@@ -17,7 +17,5 @@ export default async (req) => {
     if (e.sponsored) o.p = 1;
     return o;
   }).filter((o) => o.n);
-  const res = json({ fair: slug, count: list.length, list });
-  res.headers.set("cache-control", "public, max-age=60");
-  return res;
+  return cdn(json({ fair: slug, count: list.length, list }), slug, { browser: 60 });
 };

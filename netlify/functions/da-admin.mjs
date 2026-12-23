@@ -1,4 +1,4 @@
-import { PROVIDERS, bump, checkToken, clientIp, deleteFair, getFair, getSetting, ipHash, json, listFairs, listStats, llmConf, fetchSiteText, summarizeSite, makeToken, passwordOk, saveFair, setSetting, settings, slugOk } from "../lib/da.mjs";
+import { PROVIDERS, bump, checkToken, clientIp, deleteFair, getFair, getSetting, ipHash, json, listFairs, listStats, llmConf, fetchSiteText, summarizeSite, makeToken, passwordOk, purge, saveFair, setSetting, settings, slugOk } from "../lib/da.mjs";
 
 const str = (v, n = 4000) => String(v ?? "").trim().slice(0, n);
 const ICONS = new Set(["wc", "food", "coffee", "bar", "info", "doctor", "cloak", "charge", "poster", "conf", "lost"]);
@@ -62,7 +62,7 @@ export default async (req, ctx) => {
       if (!slugOk(slug)) return json({ error: "bad_slug" }, 400);
       const f = (await getFair(slug)) || { exhibitors: [] };
       for (const k of ["name", "dates", "venue", "organiser_contact", "welcome", "info"]) if (k in b) f[k] = str(b[k], k === "info" ? 40000 : 600);
-      if ("accent" in b) f.accent = /^#[0-9a-fA-F]{6}$/.test(b.accent) ? b.accent : "#0b5fa5";
+      if ("accent" in b) f.accent = /^#[0-9a-fA-F]{6}$/.test(b.accent) ? b.accent : ""; // empty = Fairway colours
       if ("questions" in b) f.questions = (Array.isArray(b.questions) ? b.questions : []).map((q) => str(q, 200)).filter(Boolean).slice(0, 8);
       if ("ads" in b) f.ads = (Array.isArray(b.ads) ? b.ads : []).slice(0, 12).map((a) => ({ text: str(a.text, 300), url: /^https?:\/\//i.test(a.url || "") ? str(a.url, 500) : "", cta: str(a.cta, 40) || "→", image: /^https:\/\//i.test(a.image || "") ? str(a.image, 500) : "", secs: Math.max(4, Math.min(120, Number(a.secs) || 0)) || undefined }));
       if ("layout" in b) { if (b.layout === null || b.layout === "") delete f.layout; else f.layout = cleanLayout(b.layout); }
@@ -76,12 +76,21 @@ export default async (req, ctx) => {
           if (e.profile) o.profile = str(e.profile, 900);
           if (e.sponsored) o.sponsored = true;
           if (e.sponsored && Number(e.tier) > 1) o.tier = Math.min(10, Math.round(Number(e.tier)));
+          if (!("sponsored" in e)) o.keep = true; // the file has no "sponsored" column: keep the booked packages
           return o;
         }).filter((e) => e.name);
-        if (b.mode !== "append") { const old = new Map((f.exhibitors || []).filter((e) => e.profile).map((e) => [e.name.toLowerCase(), e])); for (const e of clean) { const o = old.get(e.name.toLowerCase()); if (o && !e.profile) { e.profile = o.profile; if (o.profile_src) e.profile_src = o.profile_src; if (o.profile_at) e.profile_at = o.profile_at; } } }
+        // a new list replaces the old one, but what was added here in the admin page stays: website profile, logo, sponsor package
+        const old = b.mode === "append" ? new Map() : new Map((f.exhibitors || []).map((e) => [e.name.toLowerCase(), e]));
+        for (const e of clean) {
+          const o = old.get(e.name.toLowerCase()), keep = e.keep; delete e.keep;
+          if (!o) continue;
+          if (!e.profile && o.profile) for (const k of ["profile", "profile_src", "profile_at"]) if (o[k]) e[k] = o[k];
+          if (o.logo) e.logo = o.logo;
+          if (keep && o.sponsored) { e.sponsored = true; if (o.tier) e.tier = o.tier; }
+        }
         f.exhibitors = b.mode === "append" ? [...(f.exhibitors || []), ...clean] : clean;
       }
-      await saveFair(slug, f);
+      await saveFair(slug, f); await purge("da-" + slug);
       return json({ ok: true, count: (f.exhibitors || []).length });
     }
     if (b.action === "crawlFetch") {
@@ -99,7 +108,7 @@ export default async (req, ctx) => {
       await saveFair(slug, f);
       return json({ ok: true, profile: e.profile });
     }
-    if (b.action === "deleteFair") { const slug = str(b.slug, 41); if (slugOk(slug)) await deleteFair(slug); return json({ ok: true }); }
+    if (b.action === "deleteFair") { const slug = str(b.slug, 41); if (slugOk(slug)) { await deleteFair(slug); await purge("da-" + slug); } return json({ ok: true }); }
     if (b.action === "sponsors") {
       const slug = str(b.slug, 41), f = await getFair(slug);
       if (!f) return json({ error: "unknown_fair" }, 404);
@@ -107,7 +116,7 @@ export default async (req, ctx) => {
       if (b.tiers && typeof b.tiers === "object") for (const [k, v] of Object.entries(b.tiers)) { const n = Math.round(Number(v)); if (n >= 1) tiers.set(Number(k), Math.min(10, n)); }
       for (const i of (b.indices || []).map(Number)) if (!tiers.has(i)) tiers.set(i, 1);
       f.exhibitors = (f.exhibitors || []).map((e, i) => { const { sponsored, tier, ...rest } = e; const n = tiers.get(i); return n ? { ...rest, sponsored: true, ...(n > 1 ? { tier: n } : {}) } : rest; });
-      await saveFair(slug, f);
+      await saveFair(slug, f); await purge("da-" + slug);
       return json({ ok: true });
     }
     if (b.action === "saveLlm") {
@@ -128,7 +137,7 @@ export default async (req, ctx) => {
         if (str(b.ocr_llama.key, 300)) sec.keys.llamaparse = str(b.ocr_llama.key, 300);
         if (b.ocr_llama.del) delete sec.keys.llamaparse;
       }
-      await setSetting("llm", s); await setSetting("secrets", sec);
+      await setSetting("llm", s); await setSetting("secrets", sec); await purge("da");
       return json({ ok: true });
     }
     return json({ error: "bad_action" }, 400);
