@@ -28,8 +28,8 @@ export const LEGAL = {
   vatId: "DE363351250",
 
   /** Date shown as "Stand" on both pages. */
-  updated: "Oktober 2026",
-  updatedEn: "October 2026",
+  updated: "Dezember 2026",
+  updatedEn: "December 2026",
 } as const;
 
 /** true while a value still contains a "[…]" placeholder. */

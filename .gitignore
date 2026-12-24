@@ -30,3 +30,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets (keys live in Netlify and in the admin page, never in this repository)
+.env
+.env.*
+!.env.example

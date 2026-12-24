@@ -28,7 +28,7 @@
       const l = raw.trim();
       if (!l) { flushP(); flushL(); continue; }
       let m;
-      if ((m = l.match(/^#{1,4}\s+(.*)$/))) { flushP(); flushL(); out += '<h3>' + inline(m[1].replace(/[*_]{2}/g, '')) + '</h3>'; continue; }
+      if ((m = l.match(/^#{1,4}\s+(.*)$/))) { flushP(); flushL(); out += '<h3 aria-level="2">' + inline(m[1].replace(/[*_]{2}/g, '')) + '</h3>'; continue; }
       if ((m = l.match(/^[-*•–]\s+(.*)$/))) { flushP(); if (list !== 'ul') { flushL(); out += '<ul>'; list = 'ul'; } out += '<li>' + inline(m[1]) + '</li>'; continue; }
       if ((m = l.match(/^\d{1,2}[.)]\s+(.*)$/))) { flushP(); if (list !== 'ol') { flushL(); out += '<ol>'; list = 'ol'; } out += '<li>' + inline(m[1]) + '</li>'; continue; }
       if (/^(💡|ℹ️|👉)/.test(l)) { flushP(); flushL(); out += '<div class="tip">' + inline(l.replace(/^(💡|ℹ️|👉)\s*/, '')) + '</div>'; continue; }
@@ -56,7 +56,7 @@
       const c = document.createElement('article'); c.className = 'xc' + (i >= 3 ? ' xmore' : ''); c.style.animationDelay = (Math.min(i, 3) * 70) + 'ms';
       if (hall && /^#[0-9a-f]{3,8}$/i.test(hall.color || '')) c.style.setProperty('--hc', hall.color);
       const sub = [sec(e.sector), e.country].filter(Boolean).map(esc).join(' · ');
-      c.innerHTML = '<div class="xh"><span class="mono" aria-hidden="true">' + esc(initials(e.name)) + '</span><div class="xt"><h3>' + esc(e.name) + '</h3>' +
+      c.innerHTML = '<div class="xh"><span class="mono" aria-hidden="true">' + esc(initials(e.name)) + '</span><div class="xt"><h3 aria-level="2">' + esc(e.name) + '</h3>' +
         (sub || e.sponsored ? '<p>' + (e.sponsored ? '<span class="adv">' + esc(T.ad) + '</span>' : '') + sub + '</p>' : '') + '</div>' +
         '<span class="xhb">' + (u ? '<a class="ib xw" href="' + esc(u) + '" target="_blank" rel="noopener" aria-label="' + esc(T.more) + '" title="' + esc(T.more) + '">' + I('ext') + '</a>' : '') +
         (window.NB ? '<button type="button" class="ib sv' + (on ? ' on' : '') + '" data-a="save" aria-pressed="' + on + '" aria-label="' + esc(on ? tt('saved', '✓') : tt('save', '☆')) + '"' + (on ? ' disabled' : '') + '>' + I(on ? 'bookmarked' : 'bookmark') + '</button>' : '') + '</span></div>' +

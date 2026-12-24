@@ -394,6 +394,9 @@ html .cb strong{font-size:15px;font-weight:600;line-height:1.35;transition:color
 html .cb small{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--muted-fg)}
 html .cb small .i{width:14px;height:14px}
 html .cty{display:inline;margin-inline-end:8px;padding:0;background:none;color:var(--tc,var(--primary));font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+/* session types: lighter text on dark cards */
+:root[data-theme=dark] .cty{color:color-mix(in srgb,var(--tc) 55%,#fff)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cty{color:color-mix(in srgb,var(--tc) 55%,#fff)}}
 html .cnow{border-radius:6px;font-size:11px;padding:1px 6px}
 html .cch{align-self:center;display:flex;color:var(--muted-fg)}
 html .cch .i{width:18px;height:18px}

@@ -6,7 +6,11 @@ export const Route = createFileRoute("/datenschutz")({
   head: () => ({
     meta: [
       { title: "Datenschutzerklärung / Privacy policy — K4-Engineering" },
-      { name: "description", content: "Datenschutzerklärung von K4-Engineering, Augsburg: Website, eingebettete Videos, E-Mail-Kontakt und geschäftliche Kontaktaufnahme." },
+      {
+        name: "description",
+        content:
+          "Datenschutzerklärung von K4-Engineering, Augsburg: Website, eingebettete Videos, E-Mail-Kontakt und geschäftliche Kontaktaufnahme.",
+      },
       { name: "robots", content: "noindex,follow" },
     ],
   }),
@@ -40,26 +44,26 @@ function DatenschutzPage() {
 
       <Section title="2. Hosting und Server-Logfiles">
         <p>
-          Diese Website wird bei <strong>Netlify, Inc.</strong>, 101 2nd Street, San Francisco,
-          CA 94105, USA, gehostet. Beim Aufruf der Seiten verarbeitet Netlify technisch notwendige
+          Diese Website wird bei <strong>Netlify, Inc.</strong>, 101 2nd Street, San Francisco, CA
+          94105, USA, gehostet. Beim Aufruf der Seiten verarbeitet Netlify technisch notwendige
           Daten: IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Adresse (URL), Referrer,
-          Browser und Betriebssystem. Diese Daten sind erforderlich, um die Website auszuliefern
-          und ihre Sicherheit zu gewährleisten. Wir selbst werten diese Daten nicht aus und führen
-          sie nicht mit anderen Daten zusammen.
+          Browser und Betriebssystem. Diese Daten sind erforderlich, um die Website auszuliefern und
+          ihre Sicherheit zu gewährleisten. Wir selbst werten diese Daten nicht aus und führen sie
+          nicht mit anderen Daten zusammen.
         </p>
         <p>
           Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren
           und zuverlässigen Bereitstellung der Website). Netlify verarbeitet die Daten in unserem
           Auftrag (Art. 28 DSGVO). Netlify ist nach dem EU-US Data Privacy Framework zertifiziert;
-          die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der
-          EU-Kommission (Art. 45 DSGVO).
+          die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission
+          (Art. 45 DSGVO).
         </p>
       </Section>
 
       <Section title="3. SSL/TLS-Verschlüsselung">
         <p>
-          Diese Website nutzt aus Sicherheitsgründen eine SSL/TLS-Verschlüsselung. Sie erkennen
-          eine verschlüsselte Verbindung an „https://“ in der Adresszeile Ihres Browsers.
+          Diese Website nutzt aus Sicherheitsgründen eine SSL/TLS-Verschlüsselung. Sie erkennen eine
+          verschlüsselte Verbindung an „https://“ in der Adresszeile Ihres Browsers.
         </p>
       </Section>
 
@@ -75,8 +79,8 @@ function DatenschutzPage() {
 
       <Section title="5. Schriftarten">
         <p>
-          Die auf dieser Website verwendeten Schriftarten sind lokal auf unserem Server
-          gespeichert. Beim Seitenaufruf wird keine Verbindung zu Servern von Google oder anderen
+          Die auf dieser Website verwendeten Schriftarten sind lokal auf unserem Server gespeichert.
+          Beim Seitenaufruf wird keine Verbindung zu Servern von Google oder anderen
           Schriftanbietern aufgebaut.
         </p>
       </Section>
@@ -90,15 +94,15 @@ function DatenschutzPage() {
           hergestellt.
         </p>
         <p>
-          Nach dem Klick erhält der jeweilige Anbieter Daten wie Ihre IP-Adresse, die besuchte
-          Seite und Angaben zu Ihrem Browser; er kann außerdem Cookies setzen und, wenn Sie dort
+          Nach dem Klick erhält der jeweilige Anbieter Daten wie Ihre IP-Adresse, die besuchte Seite
+          und Angaben zu Ihrem Browser; er kann außerdem Cookies setzen und, wenn Sie dort
           eingeloggt sind, den Abruf Ihrem Konto zuordnen. Rechtsgrundlage ist Ihre Einwilligung
           (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie durch den Klick erteilen. Die
           Einwilligung gilt nur für den aktuellen Seitenaufruf; beim nächsten Aufruf ist das Video
           wieder gesperrt. Eine Übermittlung in die USA ist möglich; sie stützt sich auf das EU-US
           Data Privacy Framework, soweit der Anbieter zertifiziert ist, sonst auf
-          EU-Standardvertragsklauseln. Weitere Informationen finden Sie in den
-          Datenschutzhinweisen von LinkedIn und Vimeo.
+          EU-Standardvertragsklauseln. Weitere Informationen finden Sie in den Datenschutzhinweisen
+          von LinkedIn und Vimeo.
         </p>
       </Section>
 
@@ -113,21 +117,25 @@ function DatenschutzPage() {
       <Section title="8. Kontakt per E-Mail oder Telefon">
         <p>
           Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben (Name,
-          Firma, Kontaktdaten, Inhalt der Anfrage), um Ihre Anfrage zu beantworten.
-          Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um einen möglichen Auftrag
-          geht, sonst Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung).
+          Firma, Kontaktdaten, Inhalt der Anfrage), um Ihre Anfrage zu beantworten. Rechtsgrundlage
+          ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um einen möglichen Auftrag geht, sonst Art. 6
+          Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung).
         </p>
         <p>
-          Unser E-Mail-Postfach @k4-engineering.eu wird von der <strong>Zoho Corporation B.V.</strong>{" "}
-          (Niederlande) in Rechenzentren in der EU betrieben. Für die geschäftliche Korrespondenz
-          nutzen wir außerdem ein Google-Mail-Konto (<strong>Google Ireland Limited</strong>, Gordon
-          House, Barrow Street, Dublin 4, Irland). Beide Anbieter verarbeiten die Daten in unserem
-          Auftrag (Art. 28 DSGVO). Bei Google ist eine Übermittlung in die USA möglich; sie stützt
-          sich auf das EU-US Data Privacy Framework.
+          Unser E-Mail-Postfach @k4-engineering.eu wird von der{" "}
+          <strong>Zoho Corporation B.V.</strong> (Niederlande) in Rechenzentren in der EU betrieben.
+          Für die geschäftliche Korrespondenz nutzen wir außerdem ein Google-Mail-Konto (
+          <strong>Google Ireland Limited</strong>, Gordon House, Barrow Street, Dublin 4, Irland).
+          Beide Anbieter verarbeiten die Daten in unserem Auftrag (Art. 28 DSGVO). Bei Google ist
+          eine Übermittlung in die USA möglich; sie stützt sich auf das EU-US Data Privacy
+          Framework.
         </p>
       </Section>
 
-      <Section title="9. Geschäftliche Kontaktaufnahme (zum Beispiel vor Messen)" id="kontaktaufnahme">
+      <Section
+        title="9. Geschäftliche Kontaktaufnahme (zum Beispiel vor Messen)"
+        id="kontaktaufnahme"
+      >
         <p>
           Wir sprechen Unternehmen, die an Fachmessen teilnehmen, gezielt an, um ihnen die
           Entwicklung eines interaktiven 3D-Prototyps für ihren Messestand vorzuschlagen. Dafür
@@ -145,18 +153,18 @@ function DatenschutzPage() {
         <p>
           <strong>Zweck und Rechtsgrundlage:</strong> Die Verarbeitung dient der geschäftlichen
           Kontaktaufnahme und der Anbahnung eines möglichen Auftrags. Rechtsgrundlage ist Art. 6
-          Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist die Kontaktaufnahme mit
-          Unternehmen, für deren Messeauftritt unser Angebot relevant sein kann. Wenn Sie einen
-          Termin vereinbaren oder ein Angebot anfragen, ist Rechtsgrundlage Art. 6 Abs. 1 lit. b
-          DSGVO.
+          Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist die Kontaktaufnahme mit Unternehmen,
+          für deren Messeauftritt unser Angebot relevant sein kann. Wenn Sie einen Termin
+          vereinbaren oder ein Angebot anfragen, ist Rechtsgrundlage Art. 6 Abs. 1 lit. b DSGVO.
         </p>
         <p>
           <strong>Hilfsmittel und Empfänger:</strong> Wir versenden die E-Mails über ein
           Google-Mail-Konto und führen die Kontaktliste in Google Sheets (Google Ireland Limited,
-          siehe Abschnitt 8). Die Links in unseren E-Mails können Kampagnen-Parameter enthalten
-          (zum Beispiel „utm_source=…“ und eine interne Kennnummer bei Terminlinks). Sie zeigen
-          nur, aus welcher E-Mail ein Seitenaufruf oder eine Terminbuchung stammt. Wir verwenden{" "}
-          <strong>keine Zählpixel</strong> und werten nicht aus, ob oder wann Sie eine E-Mail öffnen.
+          siehe Abschnitt 8). Die Links in unseren E-Mails können Kampagnen-Parameter enthalten (zum
+          Beispiel „utm_source=…“ und eine interne Kennnummer bei Terminlinks). Sie zeigen nur, aus
+          welcher E-Mail ein Seitenaufruf oder eine Terminbuchung stammt. Wir verwenden{" "}
+          <strong>keine Zählpixel</strong> und werten nicht aus, ob oder wann Sie eine E-Mail
+          öffnen.
         </p>
         <p>
           <strong>Speicherdauer:</strong> Entsteht keine Geschäftsbeziehung, löschen wir die Daten
@@ -167,8 +175,8 @@ function DatenschutzPage() {
         <p>
           <strong>Widerspruch:</strong> Sie können dieser Verarbeitung jederzeit ohne Angabe von
           Gründen widersprechen. Eine kurze Antwort auf unsere E-Mail (zum Beispiel „Nein“) oder
-          eine Nachricht an <a href={`mailto:${L.email}`}>{L.email}</a> genügt. Danach schreiben
-          wir Ihnen nicht mehr.
+          eine Nachricht an <a href={`mailto:${L.email}`}>{L.email}</a> genügt. Danach schreiben wir
+          Ihnen nicht mehr.
         </p>
       </Section>
 
@@ -185,12 +193,63 @@ function DatenschutzPage() {
         </p>
       </Section>
 
-      <Section title="11. Ihre Rechte">
+      <Section title="11. Demo des KI-Messeassistenten (/demo-ai-agent/)" id="ki-demo">
         <p>
-          Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung
-          (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20).
-          Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen
-          (Art. 7 Abs. 3 DSGVO).
+          <strong>Ihre eigene Version:</strong> Der Messeassistent, den wir für Ihre Messe bauen,
+          läuft auf Servern in der EU und nutzt ausschließlich KI-Modelle europäischer Anbieter. Die
+          folgenden Angaben gelten nur für die öffentliche Demo mit Beispieldaten.
+        </p>
+        <p>
+          Die Demo unseres Messeassistenten funktioniert ohne Anmeldung und ohne Cookies.{" "}
+          <strong>Fragen im Chat:</strong> Ihre Frage und die letzten Nachrichten des laufenden
+          Gesprächs werden über unsere Server-Funktion bei Netlify an den KI-Dienst{" "}
+          <strong>Groq, Inc.</strong> übertragen, der die Antwort erzeugt. Wir speichern das
+          Gespräch nicht. Groq speichert Anfragen nach eigenen Angaben standardmäßig nicht; zur
+          Fehlersuche oder bei Verdacht auf Missbrauch können sie dort bis zu 30 Tage protokolliert
+          werden. Bitte geben Sie im Chat keine vertraulichen oder sensiblen Daten ein.
+        </p>
+        <p>
+          <strong>Spracheingabe:</strong> Wenn Sie das Mikrofon nutzen, wandelt die Spracherkennung
+          Ihres Browsers die Aufnahme in Text um. Je nach Browser wird die Aufnahme dafür an den
+          Hersteller des Browsers übertragen (zum Beispiel Google oder Apple). Wir erhalten nur den
+          erkannten Text.
+        </p>
+        <p>
+          <strong>Visitenkarten-Scan:</strong> Nur wenn Sie eine Visitenkarte scannen, wird das Foto
+          zur Texterkennung an <strong>LlamaParse</strong> (LlamaIndex, Inc.) übertragen und der
+          erkannte Text von dem oben genannten KI-Dienst in Felder sortiert. Wir speichern weder
+          Foto noch Text und löschen beides bei LlamaParse direkt nach der Erkennung; gelingt das
+          nicht, löscht der Anbieter die Daten nach eigenen Angaben nach 48 Stunden. Ist der Dienst
+          nicht erreichbar, liest Ihr Gerät die Karte selbst. Bitte scannen Sie nur Karten, die
+          Ihnen überlassen wurden.
+        </p>
+        <p>
+          <strong>Notizbuch:</strong> Gemerkte Firmen, Kontakte, Notizen, Fotos und Ihre
+          Einstellungen (Sprache, Design) liegen ausschließlich im Speicher Ihres Browsers und
+          werden nicht an uns übertragen. Sie können alles jederzeit in der Demo oder in den
+          Browser-Einstellungen löschen. Die Speicherung ist für die von Ihnen gewünschte Funktion
+          unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).
+        </p>
+        <p>
+          <strong>Schutz vor Missbrauch:</strong> Damit die Demo nicht überlastet wird, zählen wir
+          Anfragen je IP-Adresse und Stunde. Die IP-Adresse selbst speichern wir dabei nicht,
+          sondern nur einen täglich wechselnden Prüfwert (HMAC) in unserer Datenbank bei Supabase
+          (Rechenzentrum Frankfurt am Main). Zähler, die älter als zwei Tage sind, werden bei der
+          nächsten Nutzung der Demo automatisch gelöscht. Außerdem zählen wir ohne Personenbezug,
+          wie viele Fragen pro Messe und Tag gestellt werden.
+        </p>
+        <p>
+          Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse, die Demo
+          bereitzustellen und vor Missbrauch zu schützen).
+        </p>
+      </Section>
+
+      <Section title="12. Ihre Rechte">
+        <p>
+          Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art.
+          17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Eine
+          erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7
+          Abs. 3 DSGVO).
         </p>
         <p className="rounded-lg border border-primary/30 bg-primary/5 p-4 text-foreground">
           <strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Soweit wir Daten auf Grundlage von
@@ -201,8 +260,8 @@ function DatenschutzPage() {
         </p>
         <p>
           Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77
-          DSGVO). Für uns zuständig ist das Bayerische Landesamt für Datenschutzaufsicht,
-          Promenade 18, 91522 Ansbach,{" "}
+          DSGVO). Für uns zuständig ist das Bayerische Landesamt für Datenschutzaufsicht, Promenade
+          18, 91522 Ansbach,{" "}
           <a href="https://www.lda.bayern.de" target="_blank" rel="noopener noreferrer">
             www.lda.bayern.de
           </a>
@@ -210,7 +269,7 @@ function DatenschutzPage() {
         </p>
       </Section>
 
-      <Section title="12. Weitere Hinweise">
+      <Section title="13. Weitere Hinweise">
         <p>
           Wir treffen keine automatisierten Entscheidungen im Sinne von Art. 22 DSGVO. Sie sind
           nicht verpflichtet, uns personenbezogene Daten bereitzustellen; ohne Kontaktdaten können
@@ -229,16 +288,27 @@ function DatenschutzPage() {
           (EU data centres); we also use a Google Mail account and Google Sheets.
         </p>
         <p>
-          Before trade fairs we contact exhibitors about developing an interactive 3D prototype
-          for their stand. We use business contact data taken only from public sources (the
-          company's website and the fair's exhibitor directory), based on our legitimate interest
-          (Art. 6(1)(f) GDPR). Our e-mails contain no tracking pixels; links may carry campaign
+          AI fair assistant: the version we build for your fair runs on servers in the EU and only
+          uses AI models from European providers. The following applies only to the public demo with
+          sample data (/demo-ai-agent/): no login, no cookies. Your questions are sent through our
+          server function to the AI service Groq, Inc. to be answered; we do not store the
+          conversation. Voice input uses the speech recognition of your browser, which may send the
+          recording to the browser's maker. A business card is only sent to LlamaParse (LlamaIndex,
+          Inc.) if you scan one, and deleted there right after the text has been read. The notebook
+          stays in your browser. To prevent misuse we count requests with a daily changing keyed
+          hash instead of your IP address (legal basis: Art. 6(1)(f) GDPR).
+        </p>
+        <p>
+          Before trade fairs we contact exhibitors about developing an interactive 3D prototype for
+          their stand. We use business contact data taken only from public sources (the company's
+          website and the fair's exhibitor directory), based on our legitimate interest (Art.
+          6(1)(f) GDPR). Our e-mails contain no tracking pixels; links may carry campaign
           parameters. If no business relationship results, we delete the data at the latest 12
           months after the last contact. You can object at any time without giving reasons: just
           reply "No" or write to <a href={`mailto:${L.email}`}>{L.email}</a>. You also have the
-          rights of access, rectification, erasure, restriction, portability and complaint
-          (Bavarian Data Protection Authority, BayLDA, Ansbach). The German version above is the
-          legally binding one.
+          rights of access, rectification, erasure, restriction, portability and complaint (Bavarian
+          Data Protection Authority, BayLDA, Ansbach). The German version above is the legally
+          binding one.
         </p>
       </Section>
 

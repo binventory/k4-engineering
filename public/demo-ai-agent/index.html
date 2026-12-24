@@ -48,7 +48,7 @@
 </div>
 </div>
 </div>
-<dialog id="dlg"><div class="dh"><b id="dt"></b><button type="button" id="dc"></button></div><div id="mapbox"></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><b id="dt"></b><button type="button" id="dc"></button></div><div id="mapbox"></div></dialog>
 <script src="/demo-ai-agent/fw.js"></script>
 <script src="/demo-ai-agent/rich.js"></script>
 <script src="/demo-ai-agent/card.js"></script>
@@ -60,66 +60,95 @@ const FAIR = (new URLSearchParams(location.search).get('fair') || 'demo').toLowe
 const API = '/.netlify/functions/';
 document.querySelector('link[rel=manifest]').href = API + 'da-manifest?fair=' + FAIR;
 document.getElementById('brand').href = '?fair=' + FAIR;
-const EN_FOOT='Demo by K4-Engineering, Augsburg. Unofficial demonstration, not an offer by the organiser. Answers come only from the sample data provided. Your input is sent to an AI service to answer and is not stored.';
 const UI = {
   de:{n:'Deutsch',ph:'Frage zur Messe stellen …',ad:'Anzeige',busy:'Der Assistent ist gerade ausgelastet. Bitte in einer Minute erneut versuchen.',err:'Das hat leider nicht geklappt. Bitte erneut versuchen.',rate:'Zu viele Anfragen. Bitte später erneut versuchen.',nc:'Der Assistent ist noch nicht eingerichtet.',map:'Hallenplan',orig:'Originalplan',close:'Schließen',stand:'Stand',more:'Website',
-     foot:'Demo von K4-Engineering, Augsburg. Inoffizielle Demonstration, kein Angebot des Veranstalters. Antworten stammen nur aus den hinterlegten Beispieldaten. Eingaben werden zur Beantwortung an einen KI-Dienst übertragen und nicht gespeichert.',imp:'Impressum',dp:'Datenschutz',exb:'Beispiel-Aussteller',hint:'Sprechen Sie in Ihrer Sprache – der Assistent antwortet in derselben.',
+     foot:'Demo von K4-Engineering, Augsburg. Inoffizielle Demonstration, kein Angebot des Veranstalters. Antworten stammen nur aus den hinterlegten Beispieldaten. Ihre Fragen gehen zur Beantwortung an einen KI-Dienst; wir speichern sie nicht.',imp:'Impressum',dp:'Datenschutz',
      welcome:n=>'Willkommen! Ich bin der Demo-Assistent für '+n+'. Fragen Sie mich nach Ausstellern, Themen und Standorten – in jeder Sprache.',q:['Welche Firmen stellen aus?','Wo ist der Info-Stand?','Wann und wo findet die Messe statt?']},
   en:{n:'English',ph:'Ask about the fair …',ad:'Ad',busy:'The assistant is busy right now. Please try again in a minute.',err:'Something went wrong. Please try again.',rate:'Too many requests. Please try again later.',nc:'The assistant is not set up yet.',map:'Hall plan',orig:'Original plan',close:'Close',stand:'Stand',more:'Website',
-     foot:EN_FOOT,imp:'Legal notice',dp:'Privacy',exb:'Sample exhibitors',hint:'Write in your own language – the assistant answers in the same one.',
+     foot:'Demo by K4-Engineering, Augsburg. Unofficial demonstration, not an offer by the organiser. Answers come only from the sample data provided. Your questions are sent to an AI service to be answered; we do not store them.',imp:'Legal notice',dp:'Privacy',
      welcome:n=>'Welcome! I am the demo assistant for '+n+'. Ask me about exhibitors, topics and stand locations – in any language.',q:['Which companies are exhibiting?','Where is the help desk?','When and where is the fair?']},
   ar:{n:'العربية',ph:'اسأل عن المعرض …',ad:'إعلان',busy:'المساعد مشغول الآن. حاول مرة أخرى بعد دقيقة.',err:'حدث خطأ ما. حاول مرة أخرى.',rate:'عدد الطلبات كبير. حاول لاحقاً.',nc:'المساعد غير مُعدّ بعد.',map:'خريطة القاعات',close:'إغلاق',stand:'الجناح',more:'الموقع',
-     hint:'اكتب بلغتك – سيجيب المساعد بنفس اللغة.',welcome:n=>'مرحباً! أنا المساعد التجريبي لمعرض '+n+'. اسألني عن العارضين والموضوعات ومواقع الأجنحة بأي لغة.',q:['ما الشركات المشاركة في المعرض؟','أين مكتب المساعدة؟','متى وأين يُقام المعرض؟']},
+     foot:'عرض تجريبي من K4-Engineering في أوغسبورغ. عرض غير رسمي وليس من منظّم المعرض. الإجابات من البيانات النموذجية المُدخلة فقط. تُرسل أسئلتك إلى خدمة ذكاء اصطناعي للإجابة عنها، ونحن لا نحفظها.',imp:'بيانات الناشر',dp:'الخصوصية',orig:'المخطط الأصلي',welcome:n=>'مرحباً! أنا المساعد التجريبي لمعرض '+n+'. اسألني عن العارضين والموضوعات ومواقع الأجنحة بأي لغة.',q:['ما الشركات المشاركة في المعرض؟','أين مكتب المساعدة؟','متى وأين يُقام المعرض؟']},
   tr:{n:'Türkçe',ph:'Fuar hakkında soru sorun …',ad:'Reklam',busy:'Asistan şu an meşgul. Lütfen bir dakika sonra tekrar deneyin.',err:'Bir sorun oluştu. Lütfen tekrar deneyin.',rate:'Çok fazla istek. Lütfen daha sonra tekrar deneyin.',nc:'Asistan henüz ayarlanmadı.',map:'Salon planı',close:'Kapat',stand:'Stand',more:'Web sitesi',
-     hint:'Kendi dilinizde yazın – asistan aynı dilde yanıtlar.',welcome:n=>'Hoş geldiniz! '+n+' için demo asistanıyım. Katılımcılar, konular ve stand yerleri hakkında her dilde sorabilirsiniz.',q:['Fuarda hangi firmalar var?','Bilgi masası nerede?','Fuar ne zaman ve nerede?']},
+     foot:'K4-Engineering, Augsburg demosu. Resmî değildir, organizatörün bir hizmeti değildir. Yanıtlar yalnızca kayıtlı örnek verilerden gelir. Sorularınız yanıtlanmak üzere bir yapay zekâ hizmetine gönderilir; biz saklamayız.',imp:'Künye',dp:'Gizlilik',orig:'Orijinal plan',welcome:n=>'Hoş geldiniz! '+n+' için demo asistanıyım. Katılımcılar, konular ve stand yerleri hakkında her dilde sorabilirsiniz.',q:['Fuarda hangi firmalar var?','Bilgi masası nerede?','Fuar ne zaman ve nerede?']},
   fr:{n:'Français',ph:'Posez une question sur le salon …',ad:'Annonce',busy:"L'assistant est occupé. Réessayez dans une minute.",err:"Une erreur s'est produite. Veuillez réessayer.",rate:'Trop de demandes. Réessayez plus tard.',nc:"L'assistant n'est pas encore configuré.",map:'Plan des halls',close:'Fermer',stand:'Stand',more:'Site web',
-     hint:"Écrivez dans votre langue – l'assistant répond dans la même.",welcome:n=>"Bienvenue ! Je suis l'assistant de démonstration de "+n+". Posez-moi vos questions sur les exposants, les thèmes et les stands, dans n'importe quelle langue.",q:['Quelles entreprises exposent ?',"Où est l'accueil ?",'Quand et où a lieu le salon ?']},
+     foot:'Démo de K4-Engineering, Augsbourg. Démonstration non officielle, sans lien avec l’organisateur. Les réponses proviennent uniquement des données d’exemple. Vos questions sont transmises à un service d’IA pour y répondre ; nous ne les enregistrons pas.',imp:'Mentions légales',dp:'Confidentialité',orig:'Plan original',welcome:n=>"Bienvenue ! Je suis l'assistant de démonstration de "+n+". Posez-moi vos questions sur les exposants, les thèmes et les stands, dans n'importe quelle langue.",q:['Quelles entreprises exposent ?',"Où est l'accueil ?",'Quand et où a lieu le salon ?']},
   it:{n:'Italiano',ph:'Fai una domanda sulla fiera …',ad:'Annuncio',busy:"L'assistente è occupato. Riprova tra un minuto.",err:'Qualcosa è andato storto. Riprova.',rate:'Troppe richieste. Riprova più tardi.',nc:"L'assistente non è ancora configurato.",map:'Mappa dei padiglioni',close:'Chiudi',stand:'Stand',more:'Sito web',
-     hint:"Scrivi nella tua lingua – l'assistente risponde nella stessa.",welcome:n=>"Benvenuto! Sono l'assistente demo di "+n+". Chiedimi di espositori, temi e stand, in qualsiasi lingua.",q:['Quali aziende espongono?',"Dov'è il banco informazioni?",'Quando e dove si svolge la fiera?']},
+     foot:'Demo di K4-Engineering, Augusta (Germania). Dimostrazione non ufficiale, non è un servizio dell’organizzatore. Le risposte si basano solo sui dati di esempio. Le domande vengono inviate a un servizio di IA per la risposta; noi non le salviamo.',imp:'Note legali',dp:'Privacy',orig:'Pianta originale',welcome:n=>"Benvenuto! Sono l'assistente demo di "+n+". Chiedimi di espositori, temi e stand, in qualsiasi lingua.",q:['Quali aziende espongono?',"Dov'è il banco informazioni?",'Quando e dove si svolge la fiera?']},
   es:{n:'Español',ph:'Pregunta sobre la feria …',ad:'Anuncio',busy:'El asistente está ocupado. Inténtalo de nuevo en un minuto.',err:'Algo salió mal. Inténtalo de nuevo.',rate:'Demasiadas solicitudes. Inténtalo más tarde.',nc:'El asistente aún no está configurado.',map:'Plano de pabellones',close:'Cerrar',stand:'Stand',more:'Sitio web',
-     hint:'Escribe en tu idioma: el asistente responde en el mismo.',welcome:n=>'¡Bienvenido! Soy el asistente de demostración de '+n+'. Pregúntame por expositores, temas y stands en cualquier idioma.',q:['¿Qué empresas exponen?','¿Dónde está el punto de información?','¿Cuándo y dónde es la feria?']},
+     foot:'Demo de K4-Engineering, Augsburgo. Demostración no oficial, no es un servicio del organizador. Las respuestas proceden solo de los datos de ejemplo. Tus preguntas se envían a un servicio de IA para responderlas; nosotros no las guardamos.',imp:'Aviso legal',dp:'Privacidad',orig:'Plano original',welcome:n=>'¡Bienvenido! Soy el asistente de demostración de '+n+'. Pregúntame por expositores, temas y stands en cualquier idioma.',q:['¿Qué empresas exponen?','¿Dónde está el punto de información?','¿Cuándo y dónde es la feria?']},
   pl:{n:'Polski',ph:'Zadaj pytanie o targi …',ad:'Reklama',busy:'Asystent jest zajęty. Spróbuj za minutę.',err:'Coś poszło nie tak. Spróbuj ponownie.',rate:'Zbyt wiele zapytań. Spróbuj później.',nc:'Asystent nie jest jeszcze skonfigurowany.',map:'Plan hal',close:'Zamknij',stand:'Stoisko',more:'Strona',
-     hint:'Pisz w swoim języku – asystent odpowie w tym samym.',welcome:n=>'Witamy! Jestem demonstracyjnym asystentem '+n+'. Pytaj o wystawców, tematy i stoiska w dowolnym języku.',q:['Jakie firmy wystawiają się na targach?','Gdzie jest punkt informacyjny?','Kiedy i gdzie odbywają się targi?']},
+     foot:'Demo K4-Engineering, Augsburg. Nieoficjalna prezentacja, nie jest usługą organizatora. Odpowiedzi pochodzą wyłącznie z przykładowych danych. Pytania są przekazywane do usługi AI, aby na nie odpowiedzieć; my ich nie zapisujemy.',imp:'Nota prawna',dp:'Prywatność',orig:'Oryginalny plan',welcome:n=>'Witamy! Jestem demonstracyjnym asystentem '+n+'. Pytaj o wystawców, tematy i stoiska w dowolnym języku.',q:['Jakie firmy wystawiają się na targach?','Gdzie jest punkt informacyjny?','Kiedy i gdzie odbywają się targi?']},
   ru:{n:'Русский',ph:'Задайте вопрос о выставке …',ad:'Реклама',busy:'Ассистент сейчас занят. Повторите через минуту.',err:'Что-то пошло не так. Попробуйте ещё раз.',rate:'Слишком много запросов. Повторите позже.',nc:'Ассистент ещё не настроен.',map:'План павильонов',close:'Закрыть',stand:'Стенд',more:'Сайт',
-     hint:'Пишите на своём языке – ассистент ответит на том же.',welcome:n=>'Добро пожаловать! Я демо-ассистент '+n+'. Спрашивайте об экспонентах, темах и стендах на любом языке.',q:['Какие компании участвуют в выставке?','Где информационная стойка?','Когда и где проходит выставка?']},
+     foot:'Демо K4-Engineering, Аугсбург. Неофициальная демонстрация, не сервис организатора. Ответы основаны только на демонстрационных данных. Вопросы передаются ИИ-сервису для ответа; мы их не сохраняем.',imp:'Правовая информация',dp:'Конфиденциальность',orig:'Оригинальный план',welcome:n=>'Добро пожаловать! Я демо-ассистент '+n+'. Спрашивайте об экспонентах, темах и стендах на любом языке.',q:['Какие компании участвуют в выставке?','Где информационная стойка?','Когда и где проходит выставка?']},
   zh:{n:'中文',ph:'询问展会相关问题 …',ad:'广告',busy:'助手目前繁忙，请一分钟后再试。',err:'出错了，请重试。',rate:'请求过多，请稍后再试。',nc:'助手尚未配置。',map:'展厅平面图',close:'关闭',stand:'展位',more:'网站',
-     hint:'请用您的语言提问——助手会用同一种语言回答。',welcome:n=>'欢迎！我是'+n+'的演示助手。您可以用任何语言询问参展商、主题和展位位置。',q:['哪些公司参展？','服务台在哪里？','展会时间和地点？']}
+     foot:'K4-Engineering（德国奥格斯堡）的演示。非官方展示，并非主办方的服务。回答仅来自所提供的示例数据。您的问题会发送给 AI 服务以生成回答，我们不会保存。',imp:'法律声明',dp:'隐私',orig:'原始平面图',welcome:n=>'欢迎！我是'+n+'的演示助手。您可以用任何语言询问参展商、主题和展位位置。',q:['哪些公司参展？','服务台在哪里？','展会时间和地点？']}
 };
-const ICON={wc:'🚻',food:'🍴',coffee:'☕',bar:'🍺',info:'ℹ️',doctor:'✚',cloak:'🧥',charge:'🔌',poster:'🖼️',conf:'🧲',lost:'🔎'};
-const ILAB={de:{wc:'Toiletten',food:'Essen',coffee:'Kaffee',bar:'Getränke',info:'Info / Help desk',doctor:'Arzt',cloak:'Garderobe',charge:'Ladestation',poster:'Posterbereich',conf:'Konferenz',lost:'Fundbüro'},
-            en:{wc:'Toilets',food:'Food',coffee:'Coffee',bar:'Drinks',info:'Info / help desk',doctor:'Doctor',cloak:'Cloakroom',charge:'Charging',poster:'Poster session',conf:'Conference',lost:'Lost & found'}};
+const ICON={wc:'🚻',food:'🍴',coffee:'☕',bar:'🥤',info:'ℹ️',doctor:'✚',cloak:'🧥',charge:'🔌',poster:'🖼️',conf:'🎤',lost:'🔎'};
+const ILAB={de:{wc:'Toiletten',food:'Essen',coffee:'Kaffee',bar:'Getränke',info:'Info-Stand',doctor:'Arzt',cloak:'Garderobe',charge:'Ladestation',poster:'Posterbereich',conf:'Konferenz',lost:'Fundbüro'},
+            en:{wc:'Toilets',food:'Food',coffee:'Coffee',bar:'Drinks',info:'Info / help desk',doctor:'Doctor',cloak:'Cloakroom',charge:'Charging',poster:'Poster session',conf:'Conference',lost:'Lost & found'},
+            ar:{wc:'دورات المياه',food:'مأكولات',coffee:'قهوة',bar:'مشروبات',info:'مكتب المساعدة',doctor:'إسعافات أولية',cloak:'حفظ المعاطف',charge:'محطة شحن',poster:'منطقة الملصقات',conf:'المؤتمر',lost:'المفقودات'},
+            tr:{wc:'Tuvaletler',food:'Yemek',coffee:'Kahve',bar:'İçecekler',info:'Danışma',doctor:'Doktor',cloak:'Vestiyer',charge:'Şarj noktası',poster:'Poster alanı',conf:'Konferans',lost:'Kayıp eşya'},
+            fr:{wc:'Toilettes',food:'Restauration',coffee:'Café',bar:'Boissons',info:'Accueil / infos',doctor:'Médecin',cloak:'Vestiaire',charge:'Borne de recharge',poster:'Espace posters',conf:'Conférences',lost:'Objets trouvés'},
+            it:{wc:'Toilette',food:'Ristorazione',coffee:'Caffè',bar:'Bevande',info:'Info point',doctor:'Medico',cloak:'Guardaroba',charge:'Punto di ricarica',poster:'Area poster',conf:'Conferenze',lost:'Oggetti smarriti'},
+            es:{wc:'Aseos',food:'Comida',coffee:'Café',bar:'Bebidas',info:'Información',doctor:'Médico',cloak:'Guardarropa',charge:'Punto de carga',poster:'Zona de pósteres',conf:'Conferencias',lost:'Objetos perdidos'},
+            pl:{wc:'Toalety',food:'Jedzenie',coffee:'Kawa',bar:'Napoje',info:'Punkt informacyjny',doctor:'Lekarz',cloak:'Szatnia',charge:'Ładowanie',poster:'Strefa posterów',conf:'Konferencja',lost:'Biuro rzeczy znalezionych'},
+            ru:{wc:'Туалеты',food:'Еда',coffee:'Кофе',bar:'Напитки',info:'Инфостойка',doctor:'Врач',cloak:'Гардероб',charge:'Зарядка',poster:'Постерная зона',conf:'Конференция',lost:'Бюро находок'},
+            zh:{wc:'洗手间',food:'餐饮',coffee:'咖啡',bar:'饮料',info:'服务台',doctor:'医务室',cloak:'衣帽间',charge:'充电站',poster:'海报区',conf:'会议区',lost:'失物招领'}};
 let L='en'; try{ const s=localStorage.getItem('da_lang'); L=(s&&UI[s])?s:((navigator.language||'en').slice(0,2).toLowerCase()); }catch(e){ L=(navigator.language||'en').slice(0,2).toLowerCase(); }
 if(!UI[L]) L='en';
-const T=Object.assign({},UI.en,UI[L]); if(!UI[L].foot) T.foot=EN_FOOT; if(!UI[L].imp){T.imp=UI.en.imp;T.dp=UI.en.dp;T.exb=UI.en.exb;}
+const T=Object.assign({},UI.en,UI[L]);
 if(L==='ar') document.documentElement.dir='rtl'; document.documentElement.lang=L;
 const TH={de:'Suche in den Messedaten …',en:'Searching the fair data …',ar:'أبحث في بيانات المعرض …',tr:'Fuar verileri aranıyor …',fr:'Recherche dans les données du salon …',it:'Cerco nei dati della fiera …',es:'Buscando en los datos de la feria …',pl:'Szukam w danych targów …',ru:'Ищу в данных выставки …',zh:'正在搜索展会数据 …'};
-const $=id=>document.getElementById(id), chat=$('chat'); let hist=[], busy=false, META=null;
+const $=id=>document.getElementById(id), chat=$('chat'), hist=[]; let busy=false, META=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
 const isCol=c=>/^#[0-9a-fA-F]{3,8}$/.test(c||'');
 FW.init({L});
 function fmt(s){ return esc(s).replace(/^\s*[-*•]\s+/gm,'• ').replace(/^#{1,4}\s*/gm,'').replace(/(https?:\/\/[^\s<)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); }
 const hallsIn=txt=>{ if(!META||!META.layout) return []; const ids=new Set((META.layout.halls||[]).map(h=>h.id)), out=[]; for(const m of String(txt).matchAll(/(?:^|[^0-9A-Za-z])([0-9])\s?[-‐‑–]\s?[A-Z]\d{1,3}\b/g)) if(ids.has(m[1])&&!out.includes(m[1])) out.push(m[1]); return out; };
-function add(role,text,cls){ const row=document.createElement('div'); row.className='row '+(role==='user'?'u':'a'); const d=document.createElement('div'); d.className='m '+(role==='user'?'u':'a')+(cls?' '+cls:'');
+// one message; with `row` a streamed answer that is already on the page is completed instead of added again
+function add(role,text,cls,row){ const old=!!row; if(!row){ row=document.createElement('div'); row.className='row '+(role==='user'?'u':'a'); row.appendChild(document.createElement('div')); }
+  const d=row.firstChild; d.className='m '+(role==='user'?'u':'a')+(cls?' '+cls:'');
   d.innerHTML=(cls==='err'?'<span class="eic">'+FW.I('alert')+'</span>':'')+((role==='user'||!window.RICH)?fmt(text):RICH.md(text));
-  row.appendChild(d);
   if(role!=='user'&&!cls){ const hs=hallsIn(text); if(hs.length){ const pr=document.createElement('div'); pr.className='pins'; hs.forEach(id=>{const h=META.layout.halls.find(x=>x.id===id); const b=document.createElement('button'); b.type='button'; b.className='pin'; b.innerHTML=FW.I('pin')+'<span>'+esc(h.name||id)+'</span>'; b.onclick=()=>showMap([id]); pr.appendChild(b);}); d.appendChild(pr); } }
-  chat.appendChild(row); row.scrollIntoView({block:'end',behavior:'smooth'}); return d; }
-async function ask(text,retry){
-  if(busy||!text.trim()) return; busy=true; $('b').disabled=true; $('chips').style.display='none'; $('secbox').hidden=true; FW.chatting();
-  let ur=null; if(!retry){ ur=add('user',text).parentNode; hist.push({role:'user',content:text}); } let net=false;
+  if(!old){ chat.appendChild(row); row.scrollIntoView({block:'end',behavior:'smooth'}); } return d; }
+// a growing answer stays in view until the question is at the top; the visitor's own scrolling always wins
+const main=$('main'); let follow=true; ['wheel','touchmove'].forEach(e=>main.addEventListener(e,()=>{follow=false;},{passive:true}));
+function keep(row,smooth){ if(follow) main.scrollTo({top:Math.min(main.scrollTop+row.getBoundingClientRect().top-main.getBoundingClientRect().top-12,main.scrollHeight-main.clientHeight),behavior:smooth?'smooth':'auto'}); }
+// markup that is only half there would flash as raw signs
+function tidy(t){ t=t.replace(/\n\s*(?:[-*•#]+|\d+[.)]?)?\s*$/,'').replace(/\*{1,2}$/,''); return (t.match(/\*\*/g)||[]).length%2?t+'**':t; }
+// event stream of da-chat: {"d":"piece of text"} …, the last line holds the whole reply with the cards, or an error
+async function readAnswer(r,alive,onText){ const rd=r.body.getReader(), dec=new TextDecoder(); let buf='', txt='', end=null;
+  for(;;){ const {done,value}=await rd.read(); if(done) break; alive(); buf+=dec.decode(value,{stream:true}); const parts=buf.split('\n\n'); buf=parts.pop();
+    for(const p of parts){ if(!p.startsWith('data:')) continue; const m=JSON.parse(p.slice(5)); if(m.d){ txt+=m.d; onText(txt); } else end=m; } }
+  return end||{error:'upstream'}; }
+// ready: {ask:<suggested question>} or {sector:<name>} = question with a ready-made answer on the server
+async function ask(text,ready){
+  text=String(text||'').trim(); if(busy||!text) return; busy=true; $('b').disabled=true; $('chips').style.display='none'; $('secbox').hidden=true; FW.chatting(); follow=true;
+  const ur=add('user',text).parentNode; hist.push({role:'user',content:text});
+  if(!await answer(ur,true,ready)){ hist.pop(); if(!$('q').value){ $('q').value=text; $('q').dispatchEvent(new Event('input')); } }   // the question is back in the field for another try
+  busy=false; $('b').disabled=false; $('chips').style.display=''; if(matchMedia('(hover:hover)').matches) $('q').focus({preventScroll:true});
+}
+async function answer(ur,mayWait,ready){
   const w=document.createElement('div'); w.className='row a'; w.innerHTML='<div class="m a typing" role="status"><div class="tyl"><span class="dots" aria-hidden="true"><span></span><span></span><span></span></span><span>'+esc(TH[L]||TH.en)+'</span></div><div class="skel" aria-hidden="true"><div class="skh"><i></i><span><i></i><i></i></span></div><i></i><i></i></div></div>'; chat.appendChild(w); w.scrollIntoView({block:'end'});
+  let row=null, raf=0, txt='', j={}, timer=0; const ctl=new AbortController(), alive=()=>{ clearTimeout(timer); timer=setTimeout(()=>ctl.abort(),35000); }; alive();
+  const show=()=>{ raf=0; if(!row){ w.remove(); chat.setAttribute('aria-busy','true'); row=document.createElement('div'); row.className='row a'; row.innerHTML='<div class="m a"></div>'; chat.appendChild(row); } row.firstChild.innerHTML=RICH.md(tidy(txt)); keep(ur); };
   try{
-    const r=await fetch(API+'da-chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fair:FAIR,lang:L,messages:hist})}).catch(e=>{net=true;throw e;});
-    const j=await r.json().catch(()=>({})); w.remove();
-    if(r.ok&&j.reply){hist.push({role:'assistant',content:j.reply});const d=add('assistant',j.reply); if(window.NB) NB.actions(d,j.reply,text); if(window.UX) UX.eventChips(d,j.reply); if(window.RICH) RICH.cards(d,j.cards,{L,T,meta:()=>META,hallsIn,safeUrl,showMap}); FW.speak(d,j.reply); (ur||d.parentNode).scrollIntoView({block:'start',behavior:'smooth'});}
-    else if(j.error==='busy'&&!retry&&window.UX){
-      let n=Math.min(30,Math.max(5,+j.retry||20)); const m=add('assistant',UX.t('wait').replace('{s}',n),'wait');
-      busy=false; const iv=setInterval(()=>{ n--; if(n>0){ m.innerHTML=RICH.md(UX.t('wait')).replace('{s}',n); return; } clearInterval(iv); m.closest('.row').remove(); ask(text,true); },1000); return;
-    }
-    else{hist.pop();add('assistant',j.error==='rate'?T.rate:j.error==='busy'?T.busy:j.error==='not_configured'?T.nc:T.err,'err');}
-  }catch(e){w.remove();hist.pop();add('assistant',((net||navigator.onLine===false)&&window.NB)?NB.t('off'):T.err,'err');}
-  busy=false; $('b').disabled=false; $('chips').style.display=''; if(matchMedia('(hover:hover)').matches) $('q').focus();
+    const quick=ready?await fetch(API+'da-chat?'+new URLSearchParams({fair:FAIR,lang:L,...ready}),{signal:ctl.signal}).catch(()=>null):null;
+    const r=quick&&quick.ok?quick:await fetch(API+'da-chat',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({fair:FAIR,lang:L,stream:window.RICH?1:0,messages:hist.slice(-6)})});
+    j=r.ok&&/event-stream/.test(r.headers.get('content-type')||'')?await readAnswer(r,alive,t=>{ txt=t; if(!raf) raf=requestAnimationFrame(show); }):await r.json().catch(()=>({}));
+    if(r===quick&&j.reply) fetch(API+'da-chat?fair='+encodeURIComponent(FAIR)+'&n=1').catch(()=>{});   // counts the question and wakes the function up for the next one
+  }catch(e){ j={error:(e&&e.name==='TypeError')||navigator.onLine===false?'offline':'upstream'}; }
+  clearTimeout(timer); cancelAnimationFrame(raf); w.remove(); chat.removeAttribute('aria-busy');
+  if(j.reply){ hist.push({role:'assistant',content:j.reply}); const d=add('assistant',j.reply,'',row); if(window.NB) NB.actions(d,j.reply,hist[hist.length-2].content); if(window.UX) UX.eventChips(d,j.reply); if(window.RICH) RICH.cards(d,j.cards,{L,T,meta:()=>META,hallsIn,safeUrl,showMap}); FW.speak(d,j.reply); keep(ur,true); return true; }
+  if(row) row.remove();
+  if(j.error==='busy'&&j.retry&&mayWait&&window.UX){   // short pause of the AI service: count down and try once more
+    let n=Math.min(45,Math.max(3,+j.retry)); const m=add('assistant',UX.t('wait').replace('{s}',n),'wait');
+    await new Promise(res=>{ const iv=setInterval(()=>{ if(--n>0) m.innerHTML=RICH.md(UX.t('wait').replace('{s}',n)); else{ clearInterval(iv); res(); } },1000); });
+    m.parentNode.remove(); return answer(ur,false);
+  }
+  add('assistant',({rate:T.rate,busy:T.busy,not_configured:T.nc,offline:window.NB&&NB.t('off')})[j.error]||T.err,'err'); return false;
 }
 // ---- floor plan (SVG drawn from the fair's layout data) ----
 const HT={de:{tap:'Tippen Sie auf eine Halle, um ihre Aussteller zu sehen.',mine:'Ihre gemerkten Firmen',all:'Alle Aussteller',none:'Noch keine gemerkten Firmen in dieser Halle – merken Sie Firmen im Chat mit dem Lesezeichen-Symbol.'},
@@ -170,7 +199,7 @@ function showMap(hl,tab){
     (e.icons||[]).forEach(i=>used.add(i)); icons(svg,e.icons||[],e.x,e.y+e.h-5.6,e.w); }
   box.appendChild(svg);
   const hb=document.createElement('div'); hb.id='hlist'; hb.className='hlist'; if(!one) hb.innerHTML='<p class="hle tap">'+FW.I('pin')+'<span>'+esc((HT[L]||HT.en).tap)+'</span></p>'; box.appendChild(hb); if(one) hallList(one);
-  const lg=document.createElement('div'); lg.className='leg'; const lab=ILAB[L==='de'?'de':'en']; [...used].forEach(i=>{const s=document.createElement('span'); s.textContent=(ICON[i]||'')+' '+(lab[i]||i); lg.appendChild(s);}); box.appendChild(lg);
+  const lg=document.createElement('div'); lg.className='leg'; const lab=ILAB[L]||ILAB.en; [...used].forEach(i=>{const s=document.createElement('span'); s.textContent=(ICON[i]||'')+' '+(lab[i]||i); lg.appendChild(s);}); box.appendChild(lg);
   const nt=document.createElement('p'); nt.className='mapnote'; nt.textContent=lay.note||FW.t('schematic'); box.appendChild(nt);
   $('dt').textContent=T.map+(hl.length?' · '+hl.map(id=>(halls.find(h=>h.id===id)||{}).name||id).join(', '):'');
   if(!d.open){ d.showModal(); d.scrollTop=0; } FW.setNav('map');
@@ -179,9 +208,9 @@ $('dc').textContent=T.close; $('dc').onclick=()=>$('dlg').close(); $('dlg').addE
 // ---- language picker ----
 $('lang').innerHTML=Object.entries(UI).map(([k,v])=>'<option value="'+k+'"'+(k===L?' selected':'')+'>'+v.n+'</option>').join('');
 $('lang').onchange=e=>{ try{localStorage.setItem('da_lang',e.target.value);}catch(x){} location.reload(); };
-$('f').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value;$('q').value='';ask(v);});
+$('f').addEventListener('submit',e=>{e.preventDefault();if(busy)return;const v=$('q').value;$('q').value='';ask(v);});
 $('q').placeholder=T.ph; $('q').setAttribute('aria-label',T.ph);
-const navReady=()=>FW.ready({map:META&&META.layout&&(META.layout.halls||[]).length?()=>showMap([]):null, prog:window.CAL&&$('cal')?()=>CAL.open():null, nb:window.NB?()=>NB.open():null});
+const navReady=()=>{ $('ft').innerHTML='<p>'+esc(T.foot)+'</p><p><a href="/impressum">'+esc(T.imp)+'</a> · <a href="/datenschutz">'+esc(T.dp)+'</a></p>'; FW.ready({map:META&&META.layout&&(META.layout.halls||[]).length?()=>showMap([]):null, prog:window.CAL&&$('cal')?()=>CAL.open():null, nb:window.NB?()=>NB.open():null}); };
 fetch(API+'da-meta?fair='+encodeURIComponent(FAIR)+'&lang='+L).then(r=>r.ok?r.json():Promise.reject()).then(m=>{
   META=m; document.title=m.name+' · Fairway (Demo)';
   // #0b5fa5 was the old default accent of every fair: keep the Fairway colours then; a real organiser colour re-skins the app
@@ -189,17 +218,20 @@ fetch(API+'da-meta?fair='+encodeURIComponent(FAIR)+'&lang='+L).then(r=>r.ok?r.js
   if(window.CAL&&m.program) CAL.init({FAIR,L,T,esc,meta:()=>META,showMap,ask:q=>ask(q)});
   if(window.UX){ UX.spots($('spots'),m); UX.sectors($('secbox'),m); if($('secbox').querySelector('button')) $('secbox').hidden=false; }
   if(window.RICH) RICH.hero($('hero'),m,L,((L==='de'||m.lang===L)&&m.welcome)?m.welcome:T.welcome(m.name)); else add('assistant',(L==='de'&&m.welcome)?m.welcome:T.welcome(m.name));
-  const qs=(L==='de'||m.lang===L)&&(m.questions||[]).length?m.questions.slice(0,4):T.q;
+  const own=(L==='de'||m.lang===L)&&(m.questions||[]).length>0, qs=own?m.questions.slice(0,4):T.q;
   $('chips').innerHTML='<p class="lbl">'+esc(FW.t('tryAsk'))+'</p>'+qs.map(q=>'<button type="button">'+esc(q)+'</button>').join('');
-  $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>ask(b.textContent));
+  $('chips').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>ask(qs[i],own?{ask:qs[i]}:null));
   navReady();
   if(window.UX) setTimeout(()=>UX.intro(false),400);
+  setTimeout(()=>fetch(API+'da-chat?fair='+encodeURIComponent(FAIR)).catch(()=>{}),700);   // wakes the chat function up, so the first answer does not wait for it
 }).catch(()=>{ add('assistant',T.err,'err'); navReady(); });
-$('ft').innerHTML='<p>'+esc(T.foot)+'</p><p><a href="/impressum">'+esc(T.imp)+'</a> · <a href="/datenschutz">'+esc(T.dp)+'</a></p>';
 // ---- visitor notebook + installable app (PWA) ----
 if(window.NB) NB.init({FAIR,L,T,esc,safeUrl,meta:()=>META,showMap});
-if(window.UX) UX.init({FAIR,L,T,esc,safeUrl,hallsIn,meta:()=>META,showMap,ask:q=>ask(q)});
-if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('/demo-ai-agent/sw.js',{scope:'/demo-ai-agent/'}).catch(()=>{}));
+if(window.UX) UX.init({FAIR,L,T,esc,safeUrl,hallsIn,meta:()=>META,showMap,ask});
+if('serviceWorker' in navigator) addEventListener('load',()=>{ const sw=navigator.serviceWorker, first=!sw.controller;
+  sw.register('/demo-ai-agent/sw.js',{scope:'/demo-ai-agent/'}).catch(()=>{});
+  // first visit: load the fair once more through the new service worker, so plan and notebook work offline from now on
+  if(first) sw.addEventListener('controllerchange',()=>['da-meta?fair='+encodeURIComponent(FAIR)+'&lang='+L,'da-list?fair='+encodeURIComponent(FAIR)].forEach(u=>fetch(API+u).catch(()=>{})),{once:true}); });
 </script>
 </body>
 </html>

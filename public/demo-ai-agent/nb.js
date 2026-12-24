@@ -348,9 +348,9 @@
     const tools = document.querySelector('.tools');
     const nbb = document.createElement('button'); nbb.type = 'button'; nbb.id = 'nbbtn'; nbb.title = t('nb'); nbb.innerHTML = '📒<span class="nblab"> ' + esc(t('nb')) + '</span> <span id="nbcnt" class="cnt"></span>'; tools.insertBefore(nbb, tools.firstChild);
     const ib = document.createElement('button'); ib.type = 'button'; ib.id = 'instbtn'; ib.className = 'ib'; ib.hidden = true; ib.innerHTML = IC('phone', '📲'); ib.title = t('inst'); ib.setAttribute('aria-label', t('inst')); tools.insertBefore(ib, tools.firstChild);
-    const dlg = document.createElement('dialog'); dlg.id = 'nb'; dlg.innerHTML = '<div class="dh"><b>' + esc(t('title')) + '</b><button type="button" id="nbc">' + esc(DA.T.close) + '</button></div><div id="nbbox"></div>'; document.body.appendChild(dlg);
+    const dlg = document.createElement('dialog'); dlg.id = 'nb'; dlg.setAttribute('aria-label', t('title')); dlg.innerHTML = '<div class="dh"><b>' + esc(t('title')) + '</b><button type="button" id="nbc">' + esc(DA.T.close) + '</button></div><div id="nbbox"></div>'; document.body.appendChild(dlg);
     nbb.onclick = open; $('nbc').onclick = () => dlg.close(); dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-    const sd = document.createElement('dialog'); sd.id = 'nbs'; sd.innerHTML = '<div class="dh"><b>' + esc(t('scan')) + '</b><button type="button" id="nbsc">' + esc(DA.T.close) + '</button></div><div id="nbsbox"></div>'; document.body.appendChild(sd);
+    const sd = document.createElement('dialog'); sd.id = 'nbs'; sd.setAttribute('aria-label', t('scan')); sd.innerHTML = '<div class="dh"><b>' + esc(t('scan')) + '</b><button type="button" id="nbsc">' + esc(DA.T.close) + '</button></div><div id="nbsbox"></div>'; document.body.appendChild(sd);
     $('nbsc').onclick = () => sd.close(); $('nbsbox').addEventListener('click', onScanClick);
     const cam = document.createElement('input'); cam.type = 'file'; cam.accept = 'image/*'; cam.setAttribute('capture', 'environment'); cam.id = 'nbcam'; cam.hidden = true; document.body.appendChild(cam);
     cam.addEventListener('change', () => { if (cam.files && cam.files[0]) scanFile(cam.files[0]); });
